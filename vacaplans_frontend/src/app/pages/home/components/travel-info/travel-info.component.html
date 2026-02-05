@@ -1,0 +1,22 @@
+<div class="travel-info-section">
+  <div class="section">
+    <h2 class="section-title">{{ travelInfoSection.sectionTitle }}</h2>
+    <p class="section-subtitle">{{ travelInfoSection.sectionSubtitle }}</p>
+    <div class="row g-4">
+
+      <div class="col-lg-3 col-md-6" *ngFor="let info of travelInfoCard">
+        <div class="info-card">
+          <div class="icon">
+            <img [src]="info.iconUrl" alt="icon" />
+          </div>
+          <h6 class="title-travel">{{ info.title }}</h6>
+          <a [href]="info.link" class="info-link">
+            {{ info.linkText }}
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

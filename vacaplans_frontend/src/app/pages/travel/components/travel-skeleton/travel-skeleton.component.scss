@@ -1,0 +1,182 @@
+/* Skeleton base styles */
+.skeleton-card {
+  .skeleton-bg-color {
+    background: linear-gradient(
+      90deg,
+      #f3f4f6 25%,
+      #e5e7eb 50%,
+      #f3f4f6 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+    border-radius: 4px;
+  }
+
+  /* Image skeleton */
+  .skeleton-image {
+    width: 100%;
+    height: 200px;
+    border-radius: 0.375rem 0.375rem 0 0;
+  }
+
+  /* Favorite button skeleton */
+  .skeleton-favorite-btn {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .skeleton-heart-icon {
+    width: 20px;
+    height: 18px;
+  }
+
+  /* Title and price skeleton */
+  .skeleton-title {
+    height: 24px;
+    width: 75%;
+    margin-bottom: 4px;
+  }
+
+  .skeleton-price-label {
+    height: 12px;
+    width: 60px;
+  }
+
+  .skeleton-price {
+    height: 20px;
+    width: 70px;
+  }
+
+  /* Location and duration skeleton */
+  .skeleton-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .skeleton-location {
+    height: 14px;
+    width: 80px;
+  }
+
+  .skeleton-duration {
+    height: 14px;
+    width: 60px;
+  }
+
+  /* Travel dates skeleton */
+  .skeleton-plane-icon {
+    width: 9px;
+    height: 8px;
+  }
+
+  .skeleton-departure-label,
+  .skeleton-return-label {
+    height: 14px;
+    width: 45px;
+  }
+
+  .skeleton-departure-date,
+  .skeleton-return-date {
+    height: 14px;
+    width: 80px;
+  }
+
+  /* See other departures skeleton */
+  .skeleton-depart-text {
+    height: 16px;
+    width: 140px;
+  }
+
+  .skeleton-arrow-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Reservation section skeleton */
+  .skeleton-services-text {
+    height: 14px;
+    width: 200px;
+  }
+
+  .skeleton-reserve-btn {
+    height: 38px;
+    width: 90px;
+    border-radius: 6px;
+  }
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Enhanced pulse animation variant */
+.skeleton-card.pulse-variant {
+  .skeleton-bg-color {
+    background: #f3f4f6;
+    animation: pulse-enhanced 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes pulse-enhanced {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .skeleton-card {
+    .skeleton-image {
+      height: 180px;
+    }
+    
+    .skeleton-title {
+      width: 85%;
+    }
+    
+    .skeleton-services-text {
+      width: 160px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .skeleton-card {
+    .skeleton-image {
+      height: 160px;
+    }
+    
+    .travel-dates {
+      .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 8px;
+      }
+    }
+    
+    .reservation-line {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 12px;  
+      
+      .skeleton-reserve-btn {
+        width: 100%;
+      }
+    }
+  }
+}

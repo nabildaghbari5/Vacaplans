@@ -1,0 +1,14 @@
+<div *ngIf="!article; else articleContent">
+  <app-presentation-skeleton></app-presentation-skeleton>
+</div>
+<ng-template #articleContent>
+  <section class="turkey-summer-container">
+    <h1 class="title-header">
+      {{ article.title }}
+    </h1>
+    <h2 class="title" [innerHTML]="highlightText(article.subtitle, ['Vacaplans'])"></h2>
+
+    <p *ngFor="let para of article.paragraphs" [innerHTML]="highlightText(para.htmlContent, para.highlights)">
+    </p>
+  </section>
+</ng-template>

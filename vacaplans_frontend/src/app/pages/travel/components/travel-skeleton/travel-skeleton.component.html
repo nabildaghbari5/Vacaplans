@@ -1,0 +1,72 @@
+<div class="row">
+  <!-- Skeleton loader for travel cards -->
+  <div class="col-md-6 col-lg-4 mb-4" *ngFor="let skeleton of skeletonArray">
+    <div class="card travel-card shadow-lg skeleton-card">
+      <!-- Image skeleton with favorite button -->
+      <div class="position-relative">
+        <div class="skeleton-image skeleton-bg-color"></div>
+        
+        <!-- Favorite button skeleton -->
+        <div class="skeleton-favorite-btn position-absolute skeleton-bg-color">
+          <div class="skeleton-heart-icon skeleton-bg-color"></div>
+        </div>
+      </div>
+
+      <div class="card-body p-4 travel-info">
+        <!-- Header with title and price skeleton -->
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div class="flex-grow-1 me-3">
+            <div class="skeleton-title skeleton-bg-color"></div>
+          </div>
+          <div class="text-end">
+            <div class="skeleton-price-label skeleton-bg-color mb-1"></div>
+            <div class="skeleton-price skeleton-bg-color"></div>
+          </div>
+        </div>
+
+        <!-- Location and Duration skeleton -->
+        <div class="d-flex align-items-center mb-4 gap-3">
+          <div class="d-flex align-items-center">
+            <div class="skeleton-icon skeleton-bg-color me-2"></div>
+            <div class="skeleton-location skeleton-bg-color"></div>
+          </div>
+          <div class="d-flex align-items-center">
+            <div class="skeleton-icon skeleton-bg-color me-2"></div>
+            <div class="skeleton-duration skeleton-bg-color"></div>
+          </div>
+        </div>
+
+        <!-- Travel dates skeleton -->
+        <div class="travel-dates mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex align-items-center">
+              <div class="skeleton-plane-icon skeleton-bg-color me-2"></div>
+              <div class="skeleton-departure-label skeleton-bg-color me-1"></div>
+              <div class="skeleton-departure-date skeleton-bg-color"></div>
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="skeleton-plane-icon skeleton-bg-color me-2"></div>
+              <div class="skeleton-return-label skeleton-bg-color me-1"></div>
+              <div class="skeleton-return-date skeleton-bg-color"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- See other departures skeleton -->
+        <div class="d-flex justify-content-center align-items-center mb-3">
+          <div class="skeleton-depart-text skeleton-bg-color me-2"></div>
+          <div class="skeleton-arrow-icon skeleton-bg-color"></div>
+        </div>
+
+        <!-- Separator -->
+        <hr class="my-3">
+
+        <!-- Reservation section skeleton -->
+        <div class="reservation-line d-flex justify-content-between align-items-center">
+          <div class="skeleton-services-text skeleton-bg-color"></div>
+          <div class="skeleton-reserve-btn skeleton-bg-color"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

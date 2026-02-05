@@ -1,0 +1,180 @@
+.filter-bar {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 300px;
+  border: 2px solid #e5e7eb;
+}
+
+.filter-section {
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 20px;
+}
+
+.filter-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.filter-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+}
+
+.filter-label {
+  display: block;
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+/* Price slider styles */
+.price-slider-container {
+  margin-bottom: 16px;
+}
+
+.price-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e2e8f0;
+  border-radius: 3px;
+  outline: none;
+}
+
+.price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f97316;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.price-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f97316;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.price-range-values {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.price-inputs {
+  display: flex;
+  gap: 10px;
+}
+
+.price-input {
+  flex: 1;
+}
+
+.price-input label {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.price-input input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #475569;
+}
+
+/* Checkbox and radio styles */
+.checkbox-list,
+.radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkbox-item,
+.radio-item {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-item input[type="checkbox"],
+.radio-item input[type="radio"] {
+  margin-right: 10px;
+  width: 16px;
+  height: 16px;
+  accent-color: #f97316;
+}
+
+.checkbox-item label,
+.radio-item label {
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+}
+
+/* Star rating filter */
+.star-rating-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.star-item {
+  display: flex;
+  align-items: center;
+}
+
+.star-item input[type="checkbox"] {
+  margin-right: 5px;
+  accent-color: #f97316;
+}
+
+.star-item label {
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+}
+
+/* Show more button */
+.show-more {
+  background: none;
+  border: none;
+  color: #f97316;
+  font-size: 12px;
+  padding: 0;
+  margin-top: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.show-more:hover {
+  color: #ea580c;
+}
+
+@media (max-width: 768px) {
+  .filter-bar {
+    max-width: 100%;
+  }
+}

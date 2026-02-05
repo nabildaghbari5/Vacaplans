@@ -1,0 +1,239 @@
+
+ /**
+ list  hergementttttttt
+ */ 
+.form-wrapper{
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 25px;
+}
+.form-wrapper:before {
+    content: "";
+    background: #fff8f6;
+    width: 100%;
+    height: 400px;
+    position: absolute;
+    border-bottom-left-radius: 45px;
+    border-bottom-right-radius: 45px;
+}
+
+.form-search {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 15px; 
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 24px auto;
+  gap: 20px;
+  width: 100%;
+  height: 50%;
+  max-width: 1200px;
+  position: relative;
+  color: #000; 
+}
+
+.form-search .search-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  padding: 0 16px;
+  border-right: 1px solid #e2e8f0;
+}
+
+.form-search .search-field:last-of-type {
+  border-right: none;
+}
+
+.form-search .search-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.form-search .input-with-icon {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.form-search .input-with-icon i {
+  margin-right: 10px;
+  color: #D6D7D8;
+  font-size: 18px;
+}
+
+.form-search .search-field input,
+.form-search .search-field .guest-select {
+  border: none;
+  font-size: 16px;
+  color: #1e293b;
+  background: transparent;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.form-search .search-field input:focus,
+.form-search .search-field .guest-select:focus {
+  outline: none;
+}
+
+.form-search .guest-select {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* Dropdown pour les invités */
+.guest-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  margin-top: 8px;
+  z-index: 10;
+}
+
+.guest-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.guest-option:last-child {
+  border-bottom: none;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.counter button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.counter button:hover {
+  background: #f8fafc;
+}
+
+.counter span {
+  font-weight: 500;
+  min-width: 20px;
+  text-align: center;
+}
+
+.apply-btn {
+  background-color: #f97316;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-top: 16px;
+  width: 100%;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.apply-btn:hover {
+  background-color: #ea580c;
+}
+
+.form-search .search-button {
+  background-color: #f97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
+}
+
+.form-search .search-button:hover {
+  background-color: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(249, 115, 22, 0.4);
+}
+
+.form-search .search-button i {
+  font-size: 18px;
+}
+
+/* Styles pour les boutons de vue */
+.view-button {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.view-button i {
+  font-size: 18px;
+  color: #64748b;
+}
+
+.view-button.active {
+  background-color: #f97316;
+  border-color: #f97316;
+}
+
+.view-button.active i {
+  color: white;
+}
+
+/* Styles responsifs */
+@media (max-width: 900px) {
+  .form-search {
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .form-search .search-field {
+    width: 100%;
+    padding: 12px 0;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .form-search .search-field:last-of-type {
+    border-bottom: none;
+  }
+  
+  .form-search .search-button {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+}

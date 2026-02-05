@@ -1,0 +1,47 @@
+<div class="travel-info-card" *ngIf="travel?.travelDetails as details">
+  <!-- Inclus dans le prix -->
+  <div class="info-section" *ngIf="details.inclus?.length">
+    <h3 class="section-title">Inclus dans le prix</h3>
+    <ul class="info-list">
+      <li *ngFor="let item of details.inclus">{{ item }}</li>
+    </ul>
+  </div>
+
+  <!-- Non inclus -->
+  <div class="info-section" *ngIf="details.nonInclus?.length">
+    <h3 class="section-title">Non inclus dans le prix</h3>
+    <ul class="info-list">
+      <li *ngFor="let item of details.nonInclus">{{ item }}</li>
+    </ul>
+  </div>
+
+  <!-- Excursions -->
+  <div class="info-section" *ngIf="details.excursions?.length">
+    <h3 class="section-title">Excursions en extra</h3>
+    <ul class="info-list">
+      <li *ngFor="let ex of details.excursions">
+        {{ ex.name }} : {{ ex.price }} {{ ex.currency }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Plan du vol -->
+  <div class="info-section" *ngIf="details.volPlan?.length">
+    <h3 class="section-title">Plan du vol</h3>
+    <ul class="info-list">
+      <li *ngFor="let vol of details.volPlan">
+        {{ vol.fromCity }} / {{ vol.toCity }} — {{ vol.departure }} → {{ vol.arrival }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Notes -->
+  <div class="info-section" *ngIf="details.notes?.length">
+    <h3 class="section-title">Notes importantes</h3>
+    <ul class="info-list">
+      <li *ngFor="let note of details.notes">{{ note }}</li>
+    </ul>
+  </div>
+</div>
+<app-travel-booking-skeleton></app-travel-booking-skeleton>
+

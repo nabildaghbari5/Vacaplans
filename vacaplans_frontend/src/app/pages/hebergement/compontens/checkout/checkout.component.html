@@ -1,0 +1,14 @@
+<div class="checkout-container">
+  <div class="checkout-content">
+    <div class="hotel_information">
+    <h1>Hotel du Parc</h1>
+    <div>
+      <button>Se connecter</button>
+       <button>Créer un compte</button>
+    </div>
+    </div>
+  
+    <app-checkout-steps ></app-checkout-steps>
+  </div>
+  <app-booking-summary [hotel]="hotel" [booking]="booking"></app-booking-summary>
+</div>

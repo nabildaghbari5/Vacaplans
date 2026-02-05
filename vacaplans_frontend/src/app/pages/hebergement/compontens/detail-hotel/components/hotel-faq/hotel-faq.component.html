@@ -1,0 +1,21 @@
+<div class="faq-container">
+  <h1 class="faq-title">Foire aux questions</h1>
+  <p class="faq-subtitle">You need to come at least once in your life</p>
+
+  <div class="faq-list">
+    <div class="faq-item" *ngFor="let item of faqItems">
+      <div class="faq-header" (click)="toggleFaq(item)">
+        <div class="faq-question">
+          <span class="faq-number">{{ item.id }}</span>
+          <span class="question-text">{{ item.question }}</span>
+        </div>
+        <button class="toggle-btn">
+          <span>{{ item.isOpen ? '×' : '+' }}</span>
+        </button>
+      </div>
+      <div class="faq-answer" [class.open]="item.isOpen">
+        <p>{{ item.answer }}</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+  .form-group {
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: #4B5563;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      font-size: 14px;
+
+      &:focus {
+        outline: none;
+        border-color: #F97316;
+      }
+
+      &::placeholder {
+        color: #9CA3AF;
+      }
+    }
+  }
+
+  .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+
+    input[type="checkbox"] {
+      margin-top: 4px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #6B7280;
+      line-height: 1.4;
+    }
+  }
+
+  .payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .payment-method {
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 16px;
+
+    &.active {
+      border-color: #F97316;
+    }
+  }
+
+  .payment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    label {
+      font-weight: 500;
+      color: #1F2937;
+    }
+
+    .payment-logo {
+      margin-left: auto;
+      height: 24px;
+    }
+
+    .card-logos {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+
+      img {
+        height: 24px;
+      }
+    }
+  }
+
+  .payment-info {
+    margin: 8px 0 0 28px;
+    font-size: 14px;
+    color: #6B7280;
+  }
+
+  .card-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #E5E7EB;
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  }

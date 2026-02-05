@@ -1,0 +1,45 @@
+<div class="payment-methods">
+  <div class="payment-method" [class.active]="selectedPaymentMethod === 'paypal'">
+    <div class="payment-header">
+      <input type="radio" name="payment" id="paypal" [value]="'paypal'" [(ngModel)]="selectedPaymentMethod"
+        (ngModelChange)="methodChanged($event)" />
+      <label for="paypal">Pay with PayPal</label>
+      <img src="assets/images/paypal.png" alt="PayPal" class="payment-logo" />
+    </div>
+    <p class="payment-info">
+      You will be redirected to PayPal website to complete your purchase securely
+    </p>
+  </div>
+
+  <div class="payment-method" [class.active]="selectedPaymentMethod === 'card'">
+    <div class="payment-header">
+      <input type="radio" name="payment" id="card" [value]="'card'" [(ngModel)]="selectedPaymentMethod"
+        (ngModelChange)="methodChanged($event)" />
+      <label for="card">Credit / Debit Card</label>
+      <div class="card-logos">
+        <img src="assets/images/visa.png" alt="Visa" />
+      </div>
+    </div>
+
+    <div class="card-form" *ngIf="selectedPaymentMethod === 'card'">
+      <form>
+
+        <body class="stripe" *ngIf="elementsOptions?.clientSecret">
+          <div class="form-groupStripe">
+            <br>
+            <ng-container>
+              <ngx-stripe-payment 
+                [elementsOptions]="elementsOptions"
+                (change)="onStripeChange($event)"></ngx-stripe-payment>
+            </ng-container>
+            <br>
+          </div>
+        </body>
+      </form>
+
+    </div>
+  </div>
+
+
+
+</div>

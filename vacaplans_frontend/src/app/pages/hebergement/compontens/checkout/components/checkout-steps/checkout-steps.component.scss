@@ -1,0 +1,140 @@
+.checkout-steps {
+ border: 1px solid #E5E7EB;
+ border-radius: 8px;
+  .step {
+   
+    padding: 24px;
+    margin-bottom: 24px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px; 
+    margin-bottom: 24px;
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      background: #F97316;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1F2937;
+      margin: 0;
+    }
+  }
+
+  .points-forts {
+    display: flex;
+    gap: 24px;
+    background: #F9FAFB;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #4B5563;
+      font-size: 14px;
+
+      i {
+        color: #F97316;
+      }
+    }
+  }
+
+  .room-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .room-info {
+    background: #F9FAFB;
+    padding: 20px;
+    border-radius: 8px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1F2937;
+      margin: 0 0 16px 0;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: #4B5563;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #E5E7EB;
+      border-radius: 6px;
+      font-size: 14px;
+
+      &:focus {
+        outline: none;
+        border-color: #F97316;
+      }
+
+      &::placeholder {
+        color: #9CA3AF;
+      }
+    }
+  }
+
+  .form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+
+    input[type="checkbox"] {
+      margin-top: 4px;
+    }
+
+    label {
+      font-size: 14px;
+      color: #6B7280;
+      line-height: 1.4;
+    }
+  }
+
+ 
+
+  @media (max-width: 768px) {
+    .points-forts {
+      flex-direction: column;
+    }
+
+    .card-form .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+}

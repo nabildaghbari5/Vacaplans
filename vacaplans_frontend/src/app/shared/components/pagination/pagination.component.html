@@ -1,0 +1,73 @@
+<nav aria-label="Pagination Navigation" class="pagination-wrapper">
+  <ul class="pagination-list">
+
+    <!-- Bouton Première page -->
+    <li *ngIf="showFirstLast && showFirstEllipsis" class="pagination-item">
+      <button 
+        class="pagination-btn pagination-btn-nav"
+        (click)="goToFirst()"
+        [disabled]="!canGoPrevious"
+        aria-label="Première page">
+        <i class="fas fa-angle-double-left"></i>
+      </button>
+    </li>
+
+    <!-- Bouton Précédent -->
+    <li *ngIf="showPrevNext" class="pagination-item">
+      <button 
+        class="pagination-btn pagination-btn-nav"
+        (click)="goToPrevious()"
+        [disabled]="!canGoPrevious"
+        aria-label="Page précédente">
+        <i class="fas fa-angle-left"></i>
+      </button>
+    </li>
+
+    <!-- Ellipsis début -->
+    <li *ngIf="showFirstEllipsis" class="pagination-item">
+      <span class="pagination-ellipsis">...</span>
+    </li>
+
+    <!-- Pages visibles -->
+    <li *ngFor="let p of visiblePages" class="pagination-item">
+      <button 
+        class="pagination-btn"
+        [class.pagination-btn-active]="p === pageNumber + 1"
+        [class.pagination-btn-inactive]="p !== pageNumber + 1"
+        (click)="goToPage(p)"
+        [attr.aria-label]="'Page ' + p"
+        [attr.aria-current]="p === pageNumber + 1 ? 'page' : null">
+        {{ p }}
+      </button>
+    </li>
+
+    <!-- Ellipsis fin -->
+    <li *ngIf="showLastEllipsis" class="pagination-item">
+      <span class="pagination-ellipsis">...</span>
+    </li>
+
+    <!-- Bouton Suivant -->
+    <li *ngIf="showPrevNext" class="pagination-item">
+      <button 
+        class="pagination-btn pagination-btn-nav pagination-btn-next"
+        (click)="goToNext()"
+        [disabled]="!canGoNext"
+        aria-label="Page suivante">
+        <i class="fas fa-angle-right"></i>
+      </button>
+    </li>
+
+    <!-- Bouton Dernière page -->
+    <li *ngIf="showFirstLast && showLastEllipsis" class="pagination-item">
+      <button 
+        class="pagination-btn pagination-btn-nav"
+        (click)="goToLast()"
+        [disabled]="!canGoNext"
+        aria-label="Dernière page">
+        <i class="fas fa-angle-double-right"></i>
+      </button>
+    </li>
+
+  </ul> 
+</nav>
+  

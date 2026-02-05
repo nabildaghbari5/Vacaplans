@@ -1,0 +1,1097 @@
+.hotel-details-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-card {
+  display: flex;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  border-radius: 24px;
+  border: 2px solid #e5e7eb;
+
+}
+
+/* Section image */
+.hotel-image-section {
+  position: relative;
+  width: 40%;
+  min-width: 300px;
+
+}
+
+.hotel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: white;
+  color: #f97316;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 10;
+}
+
+.favorite-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background-color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.favorite-button svg {
+  width: 20px;
+  height: 20px;
+  color: #64748b;
+}
+
+.favorite-button.active svg {
+  color: #f43f5e;
+}
+
+.favorite-button svg.filled {
+  fill: #f43f5e;
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: white;
+  border: none;
+  border-radius: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button svg {
+  width: 20px;
+  height: 20px;
+  color: #475569;
+}
+
+.nav-button.prev {
+  left: 16px;
+  width: 50px;
+  height: 35px;
+}
+
+.nav-button.next {
+  right: 16px;
+  width: 50px;
+  height: 35px;
+}
+
+.pagination-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+
+.dot.active {
+  background-color: white;
+}
+
+/* Section détails */
+.hotel-details-section {
+  width: 60%;
+  border-radius: 155px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+}
+
+.hotel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+}
+
+/* En-tête avec nom et prix */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.hotel-name-rating h2 {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -1%;
+}
+
+.rating-section {
+  width: 668;
+  height: 22;
+  gap: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.star-rating {
+  display: flex;
+  align-items: center;
+}
+
+.star-rating svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rating-value {
+  margin-left: 4px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.review-count {
+  color: #94a3b8;
+}
+
+.location-badge {
+  display: flex;
+  align-items: center;
+}
+
+.dot-separator {
+  margin: 0 6px;
+  color: #94a3b8;
+}
+
+.price-section {
+  width: 110;
+  height: 68;
+  gap: 4px;
+
+}
+
+.price {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -1.2%;
+  width: 65;
+  height: 32;
+
+}
+
+.price-details {
+  width: 110;
+  height: 32;
+
+}
+
+.price-per-night {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.total-price {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.5%;
+  text-align: right;
+
+}
+
+/* Détails du séjour */
+.stay-details {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stay-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+
+}
+
+.span {
+  font-family: Manrope;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #737373;
+}
+
+.stay-item svg {
+  width: 18px;
+  height: 18px;
+  color: #94a3b8;
+}
+
+/* Description de l'hôtel */
+.hotel-description {
+  color: #475569;
+}
+
+.description-title {
+  font-weight: 500;
+  color: #1e293b;
+  margin: 0 0 6px 0;
+}
+
+.description-text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Commodités */
+.amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+}
+
+.amenity-item svg {
+  width: 18px;
+  height: 18px;
+  color: #94a3b8;
+}
+
+/* Bouton d'action */
+.action-button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+
+
+}
+
+.action-button {
+  background-color: #f97316;
+  color: white;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 24px;
+  font-weight: 500;
+  width: 100;
+  height: 20;
+  border-radius: 16px;
+  border-width: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: Manrope;
+}
+
+.action-button:hover {
+  background-color: #ea580c;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .hotel-card {
+    flex-direction: column;
+  }
+
+  .hotel-image-section,
+  .hotel-details-section {
+    width: 100%;
+  }
+
+  .hotel-image-section {
+    height: 300px;
+  }
+
+  .header-section {
+    flex-direction: column;
+  }
+
+  .price-section {
+    text-align: left;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .stay-details,
+  .amenities {
+    gap: 12px;
+  }
+
+  .hotel-name-rating h2 {
+    font-size: 20px;
+  }
+
+  .price {
+    font-size: 24px;
+  }
+}
+
+// Fenêtre de détails qui s'ouvre en dessous
+.hotel-details-window {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  margin-top: 16px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(-20px);
+
+  &.open {
+    max-height: 2000px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .details-content {
+    padding: 32px;
+
+    // Tableau des chambres
+    .rooms-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 32px;
+
+      // En-tête du tableau
+      .table-header {
+        background: #f8fafc;
+
+        th {
+          padding: 16px 20px;
+          text-align: left;
+          font-weight: 600;
+          color: #374151;
+          font-size: 14px;
+          border-bottom: 1px solid #e5e7eb;
+
+          &.col-room {
+            width: 35%;
+          }
+
+          &.col-availability {
+            width: 25%;
+            text-align: center;
+          }
+
+          &.col-pension {
+            width: 20%;
+          }
+
+          &.col-total {
+            width: 20%;
+            text-align: right;
+          }
+        }
+      }
+
+      // Lignes du tableau
+      .room-row {
+        border-bottom: 1px solid #f1f5f9;
+
+        &:nth-child(even) {
+          background: #fefefe;
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        td {
+          padding: 20px;
+          vertical-align: top;
+        }
+      }
+
+      // Colonne Type de chambre
+      .col-room {
+        .room-selection {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+
+          input[type="radio"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            appearance: none;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+
+            &:checked {
+              border-color: #f97316;
+              background-color: #f97316;
+
+              &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: white;
+              }
+            }
+
+            &:hover {
+              border-color: #f97316;
+            }
+          }
+
+          .room-label {
+            cursor: pointer;
+            flex: 1;
+
+            .room-content {
+              .room-name {
+                font-weight: 500;
+                color: #1a1a1a;
+                font-size: 14px;
+                margin-bottom: 8px;
+              }
+
+              .room-badges {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 8px;
+
+                .non-refundable-badge {
+                  background: #dc2626;
+                  color: white;
+                  padding: 2px 8px;
+                  font-size: 11px;
+                  font-weight: 500;
+                  border-radius: 12px;
+                }
+
+                .info-icon-container {
+                  position: relative;
+
+                  .info-icon {
+                    color: #f97316;
+                    font-size: 14px;
+                    cursor: pointer;
+                  }
+
+                  .tooltip {
+                    position: absolute;
+                    top: 100%;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: #1a1a1a;
+                    color: white;
+                    padding: 8px 12px;
+                    border-radius: 8px;
+                    font-size: 11px;
+                    white-space: pre-line;
+                    width: 200px;
+                    z-index: 1000;
+                    margin-top: 5px;
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: all 0.2s ease;
+
+                    &::before {
+                      content: '';
+                      position: absolute;
+                      bottom: 100%;
+                      left: 50%;
+                      transform: translateX(-50%);
+                      border-left: 4px solid transparent;
+                      border-right: 4px solid transparent;
+                      border-bottom: 4px solid #1a1a1a;
+                    }
+                  }
+
+                  &:hover .tooltip {
+                    opacity: 1;
+                    visibility: visible;
+                  }
+                }
+              }
+
+              .room-cancellation {
+                color: #22c55e;
+                font-size: 12px;
+                font-weight: 500;
+              }
+            }
+          }
+        }
+      }
+
+      // Colonne Disponibilité
+      .col-availability {
+        text-align: center;
+
+        .availability-content {
+          .availability-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+
+            .availability-badge {
+              padding: 4px 12px;
+              border-radius: 16px;
+              font-size: 12px;
+              font-weight: 500;
+
+              &.available {
+                background: #22c55e;
+                color: white;
+              }
+
+              &.no-available {
+                background: #dc2626;
+                color: white;
+              }
+
+              &.on-request {
+                background: #f97316;
+                color: white;
+              }
+            }
+
+            .calendar-icon {
+              color: #64748b;
+              font-size: 14px;
+              cursor: pointer;
+
+              &:hover {
+                color: #f97316;
+              }
+            }
+          }
+
+          .availability-details {
+            font-size: 11px;
+            color: #dc2626;
+            line-height: 1.3;
+            white-space: pre-line;
+          }
+        }
+      }
+
+      // Colonne Type de pension
+      .col-pension {
+        .pension-select {
+          width: 100%;
+          padding: 8px 12px;
+          border: 1px solid #e5e7eb;
+          border-radius: 6px;
+          background: white;
+          font-size: 14px;
+          color: #64748b;
+          cursor: pointer;
+
+          &:focus {
+            outline: none;
+            border-color: #f97316;
+          }
+        }
+      }
+
+      // Colonne Total
+      .col-total {
+        text-align: right;
+
+        .room-price {
+          font-size: 16px;
+          font-weight: 600;
+          color: #1a1a1a;
+        }
+      }
+    }
+
+    .details-footer {
+      display: flex;
+      flex-direction: column;
+      /* empile les éléments */
+      gap: 16px;
+      /* espace entre les deux blocs */
+      padding-top: 8px;
+
+      .total-section {
+        display: flex;
+        justify-content: flex-end;
+        gap: 16px;
+
+        .total-label {
+          width: 192;
+          height: 34;
+          top: 1215px;
+          left: 1373px;
+          margin-right: 80px;
+          margin-top: auto;
+        }
+
+        .total-amount {
+          font-size: 20px;
+          font-weight: 700;
+          color: #1a1a1a;
+        }
+      }
+
+      .action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        /* aligne les boutons à droite */
+        gap: 12px;
+
+        .btn-reserve {
+          background: #f97316;
+          color: white;
+          border: none;
+          padding: 12px 24px;
+          border-radius: 16px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 0.2s;
+          font-size: 14px;
+
+          &:hover {
+            background: #ea580c;
+          }
+        }
+
+        .btn-details {
+          background: #f97316;
+          color: white;
+          border: none;
+          padding: 12px 24px;
+          border-radius: 16px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s;
+          font-size: 14px;
+
+          &:hover {
+            background: #f97316;
+          }
+        }
+      }
+    }
+
+  }
+}
+
+@media (max-width: 768px) {
+  .hotel-details-window {
+    .details-content {
+      padding: 20px;
+
+      .rooms-table {
+
+        .table-header,
+        .room-row {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .table-header {
+          display: none;
+        }
+
+        .room-row {
+          padding: 16px;
+          border: 1px solid #e5e7eb;
+          border-radius: 8px;
+          margin-bottom: 12px;
+
+          >div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            &:before {
+              content: attr(data-label);
+              font-weight: 600;
+              color: #374151;
+              font-size: 12px;
+              text-transform: uppercase;
+            }
+          }
+
+          .col-room:before {
+            content: "Type de chambre";
+          }
+
+          .col-availability:before {
+            content: "Disponibilité";
+          }
+
+          .col-pension:before {
+            content: "Type de pension";
+          }
+
+          .col-total:before {
+            content: "Total 3 nuits";
+          }
+        }
+      }
+
+      .details-footer {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+
+        .total-section {
+          justify-content: center;
+        }
+
+        .action-buttons {
+          width: 100%;
+
+          .btn-reserve,
+          .btn-details {
+            flex: 1;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Styles pour la modale calendrier
+::ng-deep .modal-content {
+  border-radius: 16px !important;
+  border: none !important;
+  overflow: hidden;
+}
+
+.calendar-modal {
+  font-family: 'Manrope', sans-serif;
+
+
+  .modal-body {
+    padding: 32px;
+    background: #fff;
+  }
+
+  .calendar-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+
+    .nav-btn {
+      background: none;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #6B7280;
+      font-size: 18px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #F3F4F6;
+        color: #1F2937;
+      }
+    }
+
+    .month-year {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1F2937;
+      margin: 0;
+    }
+  }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+
+    .weekday {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6B7280;
+      padding: 8px 0;
+    }
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 32px;
+  }
+
+  .calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    background: #fff;
+    border: 1px solid transparent;
+
+    .day-number {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1F2937;
+      margin-bottom: 2px;
+    }
+
+    .day-price {
+      font-size: 10px;
+      color: #6B7280;
+    }
+
+    &.other-month {
+      .day-number {
+        color: #D1D5DB;
+      }
+
+      .day-price {
+        color: #E5E7EB;
+      }
+    }
+
+    &.today {
+      border: 2px solid #F97316;
+
+      .day-number {
+        color: #F97316;
+        font-weight: 600;
+      }
+    }
+
+    &.selected {
+      background: #F97316;
+      color: white;
+
+      .day-number,
+      .day-price {
+        color: white;
+      }
+    }
+
+    &.range-start,
+    &.range-end {
+      background: #F97316;
+      color: white;
+
+      .day-number,
+      .day-price {
+        color: white;
+      }
+    }
+
+    &.in-range {
+      background: #FED7AA;
+
+      .day-number {
+        color: #EA580C;
+      }
+
+      .day-price {
+        color: #EA580C;
+      }
+    }
+
+    &.unavailable {
+      background: #FEE2E2;
+      cursor: not-allowed;
+
+      .day-number {
+        color: #DC2626;
+        text-decoration: line-through;
+      }
+
+      .day-price {
+        color: #DC2626;
+      }
+    }
+
+    &:hover:not(.unavailable):not(.other-month) {
+      background: #F3F4F6;
+
+      &.selected,
+      &.range-start,
+      &.range-end {
+        background: #EA580C;
+      }
+    }
+  }
+
+  .calendar-legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 24px;
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #6B7280;
+
+      .legend-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+
+        &.available {
+          background: #F3F4F6;
+          border: 1px solid #D1D5DB;
+        }
+
+        &.selected {
+          background: #F97316;
+        }
+
+        &.unavailable {
+          background: #FEE2E2;
+        }
+      }
+    }
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 24px 32px;
+    border-top: 1px solid #E5E7EB;
+    background: #F9FAFB;
+
+    .btn-cancel {
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid #D1D5DB;
+      border-radius: 12px;
+      color: #6B7280;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #F3F4F6;
+        border-color: #9CA3AF;
+      }
+    }
+
+    .btn-confirm {
+      padding: 12px 24px;
+      background: #F97316;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #EA580C;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-modal {
+
+    .modal-body,
+    .modal-footer {
+      padding: 20px;
+    }
+
+    .calendar-legend {
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .modal-footer {
+      flex-direction: column;
+
+      .btn-cancel,
+      .btn-confirm {
+        width: 100%;
+      }
+    }
+  }
+}

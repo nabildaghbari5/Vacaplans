@@ -1,0 +1,33 @@
+<section class="section">
+      <div class="section-header"> 
+        
+        <h2 class="section-title">Nos top destinations</h2>
+        <button class="view-all-btn">
+          Voir plus <i class="bi bi-arrow-up-right"></i>
+        </button>
+        
+      </div>
+
+      <div class="destinations-grid">
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6" *ngFor="let destination of destinations">
+            <div class="destination-card">
+              <img [src]="destination.imageUrl"  class="destination-image">
+              <div class="destination-overlay">
+                <h3 class="destination-name">{{ destination.name }}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="trip-planner" *ngFor="let planner of planners">
+        <img [src]="planner.imageUrl" [alt]="planner.title" class="planner-bg" />
+        <div class="planner-content">
+          <h2 class="planner-title">{{ planner.title }}</h2>
+          <p class="planner-description">{{ planner.description }}</p>
+          <button class="planner-btn">{{ planner.buttonLabel }} <i class="bi bi-arrow-up-right"></i></button>
+        </div>
+      </div>
+      
+  </section>

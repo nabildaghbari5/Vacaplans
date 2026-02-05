@@ -1,0 +1,143 @@
+<div class="booking-container">
+  <div class="booking-card">
+
+    <!-- Header Section -->
+    <div class="card-header">
+      <div class="header-content">
+        <div class="destination-info">
+          <h1 class="destination-title">{{travel.destination}}</h1>
+          <div class="location">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>{{travel.location}}</span>
+          </div>
+        </div>
+        <div class="price-info">
+          <div class="price-label">À partir de</div>
+          <div class="price">{{ travel.price }} <span class="price-unit">/Pers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <div class="image-gallery">
+      <img [src]="media[currentImageIndex]" alt="Istanbul Antalya" class="gallery-image" />
+      <button class="nav-button nav-prev" (click)="previousImage()" aria-label="Image précédente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button class="nav-button nav-next" (click)="nextImage()" aria-label="Image suivante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <div class="image-indicators">
+        <span *ngFor="let image of media; let i = index" class="indicator" [class.active]="i === currentImageIndex"
+          (click)="currentImageIndex = i"></span>
+      </div>
+    </div>
+
+    <!-- Package Details -->
+    <div class="package-section">
+      <div class="package-detail">
+        <div class="detail-row">
+          <div class="detail-item">
+            <svg width="50" height="51" viewBox="0 0 50 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect y="0.5" width="50" height="50" rx="12" fill="#FEF7F4" />
+              <path
+                d="M23 27.5H26.3333M30.5 27.5V33.3333H18.8333V24.1667M18.8333 24.1667H30.5C30.9602 24.1667 31.3333 23.7936 31.3333 23.3333V20.8333C31.3333 20.3731 30.9602 20 30.5 20H24.6667M18.8333 24.1667C18.3731 24.1667 18 23.7936 18 23.3333V20.8333C18 20.3731 18.3731 20 18.8333 20H20.5"
+                stroke="#EB662B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <div class="detail-content">
+              <div class="detail-label">Packs</div>
+              <div class="detail-value">MAYS ROYAL ÇETIN 4★ - Fati</div>
+            </div>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div class="detail-row">
+          <div class="detail-item">
+            <svg width="50" height="51" viewBox="0 0 50 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect y="0.5" width="50" height="50" rx="12" fill="#FEF7F4" />
+              <path
+                d="M31.5385 22.1535C31.5385 21.6445 31.1244 21.2305 30.6154 21.2305H27.2308V21.8459C27.2308 22.4612 26.7885 22.7689 26.3077 22.7689C25.8269 22.7689 25.3846 22.4612 25.3846 21.8459V21.2305H24.1538V21.8459C24.1538 22.4612 23.7019 22.7689 23.2308 22.7689C22.7788 22.7689 22.3077 22.4612 22.3077 21.8459V21.2305H18.9231C18.4141 21.2305 18 21.6445 18 22.1535V23.692H31.5385V22.1535Z"
+                fill="#EB662B" />
+              <path
+                d="M18.9231 32.924H30.6154C31.1244 32.924 31.5385 32.5099 31.5385 32.0009V24.3086H18V32.0009C18 32.5099 18.4141 32.924 18.9231 32.924ZM27.5385 25.4624C27.5385 25.3355 27.6423 25.2317 27.7692 25.2317H29.1538C29.2808 25.2317 29.3846 25.3355 29.3846 25.4624V26.8471C29.3846 26.9745 29.2813 27.0778 29.1538 27.0778H27.7692C27.6423 27.0778 27.5385 26.974 27.5385 26.8471V25.4624ZM27.5385 29.1547C27.5385 29.0278 27.6423 28.924 27.7692 28.924H29.1538C29.2808 28.924 29.3846 29.0278 29.3846 29.1547V30.5394C29.3846 30.6668 29.2813 30.7701 29.1538 30.7701H27.7692C27.6423 30.7701 27.5385 30.6663 27.5385 30.5394V29.1547ZM23.8462 25.4624C23.8462 25.3355 23.95 25.2317 24.0769 25.2317H25.4615C25.5885 25.2317 25.6923 25.3355 25.6923 25.4624V26.8471C25.6923 26.9745 25.589 27.0778 25.4615 27.0778H24.0769C23.95 27.0778 23.8462 26.974 23.8462 26.8471V25.4624ZM23.8462 29.1547C23.8462 29.0278 23.95 28.924 24.0769 28.924H25.4615C25.5885 28.924 25.6923 29.0278 25.6923 29.1547V30.5394C25.6923 30.6668 25.589 30.7701 25.4615 30.7701H24.0769C23.95 30.7701 23.8462 30.6663 23.8462 30.5394V29.1547ZM20.1538 25.4624C20.1538 25.3355 20.2577 25.2317 20.3846 25.2317H21.7692C21.8962 25.2317 22 25.3355 22 25.4624V26.8471C22 26.9745 21.8967 27.0778 21.7692 27.0778H20.3846C20.2577 27.0778 20.1538 26.974 20.1538 26.8471V25.4624ZM20.1538 29.1547C20.1538 29.0278 20.2577 28.924 20.3846 28.924H21.7692C21.8962 28.924 22 29.0278 22 29.1547V30.5394C22 30.6668 21.8967 30.7701 21.7692 30.7701H20.3846C20.2577 30.7701 20.1538 30.6663 20.1538 30.5394V29.1547Z"
+                fill="#EB662B" />
+              <path
+                d="M23.2308 22.1538C23.4007 22.1538 23.5385 22.0161 23.5385 21.8462V20.3077C23.5385 20.1378 23.4007 20 23.2308 20C23.0609 20 22.9231 20.1378 22.9231 20.3077V21.8462C22.9231 22.0161 23.0609 22.1538 23.2308 22.1538Z"
+                fill="#EB662B" />
+              <path
+                d="M26.3077 22.1538C26.4776 22.1538 26.6154 22.0161 26.6154 21.8462V20.3077C26.6154 20.1378 26.4776 20 26.3077 20C26.1378 20 26 20.1378 26 20.3077V21.8462C26 22.0161 26.1378 22.1538 26.3077 22.1538Z"
+                fill="#EB662B" />
+            </svg>
+
+            <div class="detail-content">
+              <div class="detail-label">Période</div>
+              <div class="detail-value">Du 21/07/2025 Au 27/07/2025</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="change-section">
+        <button class="btn-change" (click)="changeBooking()">
+          Changer
+        </button>
+      </div>
+    </div>
+
+    <!-- Room Details -->
+    <div class="room-section">
+      <h2 class="room-title">Chambre Single</h2>
+
+      <div class="persons-list">
+        <div class="person-item" *ngFor="let room of singleRooms; let i = index">
+          <div class="person-info">
+            <!-- SVG Icône -->
+            <div class="person-details">
+              <span class="person-label">
+                {{ room.name || ('Personne ' + (i + 1)) }}
+              </span>
+              <span class="nights">7 nuits</span>
+            </div>
+          </div>
+          <div class="person-price">3 020,00 €</div>
+        </div>
+      </div>
+
+
+      <!-- Cost Breakdown -->
+      <div class="cost-breakdown">
+        <div class="cost-item">
+          <span class="cost-label">Taxes et frais</span>
+          <span class="cost-value">150,80 €</span>
+        </div>
+        <div class="cost-item">
+          <span class="cost-label">Timbre fiscal</span>
+          <span class="cost-value">1,00 €</span>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="total-section">
+        <span class="total-label">Total:</span>
+        <span class="total-amount">6 191,80 €</span>
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <div class="action-section">
+      <button class="btn-primary" (click)="finalizeReservation(travel.price)">
+        Finalisez ma réservation
+      </button>
+    </div>
+  </div>
+</div>

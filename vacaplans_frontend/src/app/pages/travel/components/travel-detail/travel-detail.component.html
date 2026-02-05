@@ -1,0 +1,67 @@
+<br><br>
+<div class="section">
+  <app-travel-breadcrumb [travel]="travel"></app-travel-breadcrumb>
+  <app-travel-header [travel]="travel" ></app-travel-header>
+  <app-travel-gallery *ngIf="media && media.length > 0" [medias]="media" ></app-travel-gallery> 
+</div>
+
+<div class="section">
+  <div class="content-wrapper with-booking">
+    <div class="main-section">
+      <div class="main-content">
+        <!--
+        <div class="nav-container">
+          <ul class="nav-tabs">
+            <li class="nav-item">
+              <button class="nav-link" [class.active]="activeSection === 'presentation'"
+                (click)="scrollToSection('presentation')">
+                Présentation
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" [class.active]="activeSection === 'tarifs'" (click)="scrollToSection('tarifs')">
+                Tarifs
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" [class.active]="activeSection === 'programme'"
+                (click)="scrollToSection('programme')">
+                Programme du séjour
+              </button>
+            </li>   
+          </ul>
+
+          <button class="select-room-btn">Voir d’autres dates</button>
+        </div>
+        -->
+        
+
+        <div class="nav-content">
+          <!--
+          <section id="presentation" #presentationSection>
+            <app-travel-presentation [article]="article"></app-travel-presentation>
+          </section>
+          -->
+          
+
+          <section id="tarifs" #tarifsSection>
+            <app-travel-tarifs  
+            [travel]="travel" 
+            (reserve)="onReserve($event)"></app-travel-tarifs>
+          </section>
+
+          <section id="programme" #programmeSection>
+            <app-travel-program [program]="program"></app-travel-program>
+          </section>
+        </div>
+      </div>
+    </div>
+
+
+ 
+    <div class="booking-section">
+      <app-travel-booking [travel]="travel"></app-travel-booking>
+    </div>
+  </div>
+
+</div>

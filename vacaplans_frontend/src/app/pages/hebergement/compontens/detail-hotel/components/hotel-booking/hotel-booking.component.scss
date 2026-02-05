@@ -1,0 +1,218 @@
+.booking-widget {
+  background: white;
+  border-radius: 24px;
+  border: 1px solid #E5E7EB;
+  overflow: hidden;
+}
+
+.widget-header {
+  padding: 24px;
+  border-bottom: 1px solid #E5E7EB;
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+  }
+}
+
+.widget-content {
+  padding: 24px;
+}
+
+.date-section {
+  margin-bottom: 32px;
+}
+
+.date-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: #F9FAFB;
+  border-radius: 12px;
+  margin-bottom: 16px;
+
+  i {
+    color: #F97316;
+    font-size: 20px;
+    margin-right: 16px;
+  }
+
+  .date-info {
+    display: flex;
+    flex-direction: column;
+
+    .label {
+      font-size: 14px;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .value {
+      font-size: 14px;
+      color: #6B7280;
+
+      &.text-muted {
+        color: #9CA3AF;
+      }
+    }
+  }
+}
+
+.room-section {
+  margin-bottom: 32px;
+
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 24px;
+  }
+}
+
+.guest-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  .guest-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    span {
+      font-size: 14px;
+      color: #111827;
+
+      &.price {
+        color: #6B7280;
+      }
+    }
+  }
+
+  .quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .quantity-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #E5E7EB;
+      background: white;
+      color: #111827;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background: #F9FAFB;
+      }
+    }
+
+    span {
+      font-size: 14px;
+      color: #111827;
+      min-width: 20px;
+      text-align: center;
+    }
+  }
+}
+
+.extra-section {
+  margin-bottom: 32px;
+
+  h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 16px;
+  }
+}
+
+.extra-option {
+  margin-bottom: 16px;
+
+  .checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    span {
+      font-size: 14px;
+      color: #111827;
+    }
+  }
+
+  .price {
+    font-size: 14px;
+    color: #6B7280;
+  }
+
+  .price-details {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6B7280;
+  }
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #E5E7EB;
+  margin-bottom: 24px;
+
+  span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+
+    &.total-amount {
+      font-size: 24px;
+      color: #111827;
+    }
+  }
+}
+
+.reserve-button {
+  width: 100%;
+  padding: 16px;
+  background: #F97316;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: #EA580C;
+  }
+}
+
+@media (max-width: 1200px) {
+  .booking-widget {
+    position: static;
+  }
+}
+
+
+.option-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

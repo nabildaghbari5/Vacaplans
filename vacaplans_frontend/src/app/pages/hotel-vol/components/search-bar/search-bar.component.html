@@ -1,0 +1,45 @@
+<div *ngIf="showBar">
+<div class="bg-highlight h-250"></div>
+<div class="search-bar-container d-flex justify-content-center align-items-center">
+  <div
+    class="d-flex flex-column flex-md-row bg-white rounded-pill shadow border overflow-hidden w-100 max-w-800 px-4 py-1">
+
+    <!-- Destination Section -->
+    <div class="flex-fill px-4 py-3 search-section destination-section text-center text-md-start"
+      (click)="onDestinationClick()">
+      <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 section-content">
+        <div class="icon-wrapper">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2.38692 4.6939C2.4845 4.69442 2.58117 4.67515 2.67109 4.63726L8.0334 2.36526C8.23038 2.28674 8.38824 2.13339 8.47236 1.93876C8.49912 1.87152 8.51178 1.79948 8.50944 1.72715C8.50716 1.65482 8.48994 1.58374 8.45892 1.51835C8.32782 1.23588 7.57416 1.09305 7.24632 1.23002C7.16526 1.26127 6.22308 1.57572 5.59079 1.78568L2.19112 0.515678C2.13116 0.4935 2.06503 0.494896 2.00606 0.519583L1.35226 0.796681C1.31136 0.814033 1.27582 0.841963 1.2493 0.877609C1.22278 0.913249 1.20623 0.955309 1.20136 0.999463C1.19648 1.04362 1.20346 1.08828 1.22158 1.12885C1.23968 1.16941 1.26827 1.20442 1.30441 1.23027L3.41671 2.74299L2.60249 3.18806L1.70918 2.94099C1.65474 2.92622 1.59693 2.93 1.54487 2.95174L1.15255 3.11799C1.11774 3.13279 1.08674 3.15528 1.06187 3.18378C1.03701 3.21228 1.01893 3.24604 1.00899 3.28253C0.999054 3.31902 0.997512 3.35729 1.00449 3.39446C1.01147 3.43163 1.02677 3.46674 1.04927 3.49714L1.67183 4.33623C1.75766 4.44447 1.86616 4.53259 1.9897 4.59438C2.11325 4.65618 2.24884 4.69014 2.38692 4.6939Z"
+              fill="black" />
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M9.49998 8.03502V6.78834C9.50544 6.58524 9.4302 6.38832 9.29076 6.24054C9.15138 6.09282 8.95908 6.0063 8.75604 6H3.24385C3.04081 6.0063 2.84853 6.09282 2.70911 6.24054C2.5697 6.38832 2.49449 6.58524 2.49995 6.78834V8.03502C2.35564 8.07918 2.22926 8.1684 2.13929 8.2896C2.04933 8.4108 2.0005 8.55756 1.99995 8.70852V11C1.99995 11.1326 2.05263 11.2598 2.1464 11.3536C2.24017 11.4473 2.36734 11.5 2.49995 11.5C2.63256 11.5 2.75974 11.4473 2.8535 11.3536C2.94727 11.2598 2.99995 11.1326 2.99995 11V10.5H8.99994V11C8.99994 11.1326 9.05262 11.2598 9.1464 11.3536C9.24018 11.4473 9.36732 11.5 9.49998 11.5C9.63258 11.5 9.75972 11.4473 9.8535 11.3536C9.94728 11.2598 9.99996 11.1326 9.99996 11V10.5V8.70852C9.99942 8.55756 9.95058 8.4108 9.86058 8.2896C9.77064 8.1684 9.64428 8.07918 9.49998 8.03502ZM3.49995 7.99998H5.49995V7.20312C5.49995 7.0914 5.43245 7.00002 5.34995 7.00002H3.64995C3.56745 7.00002 3.49995 7.0914 3.49995 7.20312V7.99998ZM6.49998 7.99998H8.49996V7.20312C8.49996 7.0914 8.43246 7.00002 8.34996 7.00002H6.64998C6.56748 7.00002 6.49998 7.0914 6.49998 7.20312V7.99998Z"
+              fill="black" />
+          </svg>
+
+        </div>
+        <span class="section-text fw-semibold">{{ searchData.destination }}</span>
+      </div>
+    </div>
+
+    <!-- Date Section -->
+    <div class="flex-fill px-4 py-3 search-section date-section text-center text-md-start" (click)="onDateClick()">
+      <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 section-content">
+        <span class="section-text fw-medium">{{ searchData.dateRange }}</span>
+      </div>
+    </div>
+
+    <!-- Travelers Section -->
+    <div class="flex-fill px-4 py-3 search-section travelers-section text-center text-md-start"
+      (click)="onTravelersClick()">
+      <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 section-content">
+        <span class="section-text fw-medium">
+          {{ searchData.travelers }} voyageurs • {{ searchData.rooms }} chambre
+        </span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>

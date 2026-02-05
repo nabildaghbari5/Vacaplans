@@ -1,0 +1,74 @@
+<div class="title">
+  Tarifs
+</div>
+
+<div class="container-fluid travel-booking">
+  <div class="row">
+    <!-- Section Prochains départs -->
+    <div class="col-lg-6 col-md-12 mb-4">
+      <h2 class="section-title">Prochains départs</h2>
+      <div class="radio-group">
+        <div class="form-check radio-item" *ngFor="let option of travel.travelOptions">
+          <input class="form-check-input custom-radio" 
+          type="radio" 
+          name="travelOption" 
+          [value]="option"
+          [(ngModel)]="selectedOption">
+          <label class="form-check-label radio-label">
+            Du {{ option.departure }} Au {{ option.returnDate }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Pack -->
+    <div class="col-lg-6 col-md-12 mb-4">
+      <h2 class="section-title">Pack</h2>
+      <div class="radio-group">
+        <div class="form-check radio-item" *ngFor="let pack of packs">
+          <input class="form-check-input custom-radio" type="radio" [id]="pack.id" [value]="pack.id"
+            [(ngModel)]="selectedPack" (change)="onPackChange(pack.id)">
+          <label class="form-check-label radio-label" [for]="pack.id">
+            {{ pack.label }}
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Tarification -->
+  <div class="pricing-section">
+    <!-- Titre de l'hôtel aligné à droite -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <h3 class="selected-hotel text-end">{{ getSelectedPackLabel() }}</h3>
+      </div>
+    </div>
+
+    <!-- Liste des tarifs avec logique de coloration différente -->
+    <div class="pricing-table">
+      <div class="pricing-row" [class.pricing-row-full-colored]="shouldFullColorRow(i)"
+        *ngFor="let item of pricing; let i = index">
+        <div class="row align-items-center">
+          <div class="col-8 col-md-8">
+            <span class="pricing-type">{{ item.type }}</span>
+          </div>
+          <div class="col-4 col-md-4 text-end ">
+            <span class="pricing-price" [class.pricing-price-box]="!shouldFullColorRow(i)">
+              {{ item.price }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bouton de réservation -->
+    <div class="row mt-4">
+      <div class="col-12 text-end">
+        <button type="button" class="btn btn-reserve" (click)="onReserve(travel.id)">
+          Réserver maintenant
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

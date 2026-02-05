@@ -1,0 +1,195 @@
+// Variables reprises du footer original
+$primary-color: #e86c3a;
+$text-dark: #333333;
+$text-medium: #555555;
+$border-color: #dddddd;
+$white: #ffffff;
+
+.section {
+  margin-top: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+
+.row {
+  display: flex;
+  margin: 0 -15px;
+}
+
+.col-md-3 {
+  flex: 0 0 25%;
+  max-width: 25%;
+  padding: 0 15px;
+}
+
+.col-sm-12 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+/* Styles pour le squelette de chargement */
+.skeleton-container {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Squelette du titre de colonne */
+.skeleton-heading {
+  height: 24px;
+  width: 80%;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+}
+
+/* Squelette du texte descriptif */
+.skeleton-text {
+  height: 20px;
+  width: 90%;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+}
+
+/* Squelette du formulaire newsletter */
+.skeleton-newsletter-form {
+  margin-bottom: 20px;
+}
+
+.skeleton-input-group {
+  display: flex;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skeleton-input-icon {
+  width: 50px;
+  background-color: #f0f0f0;
+  border-right: 1px solid #e0e0e0;
+}
+
+.skeleton-input {
+  flex: 1;
+  background-color: #f0f0f0;
+  border-right: 1px solid #e0e0e0;
+}
+
+.skeleton-button {
+  width: 80px;
+  background-color: #f0f0f0;
+}
+
+/* Squelette des icônes réseaux sociaux */
+.skeleton-social-media {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.skeleton-social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+/* Squelette des liens */
+.skeleton-links-container {
+  margin-top: 0;
+}
+
+.skeleton-link {
+  height: 20px;
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+}
+
+.skeleton-link.short {
+  width: 75%;
+}
+
+.skeleton-link:last-child {
+  margin-bottom: 0;
+}
+
+/* Animation shimmer pour l'effet de chargement */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, 
+    #f0f0f0 25%, 
+    #e0e0e0 50%, 
+    #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .col-md-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 30px;
+  }
+  
+  .skeleton-heading {
+    height: 22px;
+  }
+  
+  .skeleton-text {
+    height: 18px;
+  }
+  
+  .skeleton-link {
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    margin-top: 150px;
+    padding: 0 12px;
+  }
+  
+  .skeleton-heading {
+    height: 20px;
+  }
+  
+  .skeleton-text {
+    height: 16px;
+  }
+  
+  .skeleton-link {
+    height: 16px;
+  }
+  
+  .skeleton-social-icon {
+    width: 36px;
+    height: 36px;
+  }
+}

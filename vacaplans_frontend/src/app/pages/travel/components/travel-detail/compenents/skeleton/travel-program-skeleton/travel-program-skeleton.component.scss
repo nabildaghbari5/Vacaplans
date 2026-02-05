@@ -1,0 +1,158 @@
+.faq-container {
+    margin-top: 25px;
+}
+
+
+
+/* Styles pour le squelette de chargement */
+.skeleton-container {
+    animation: slideUp 0.3s ease-out;
+}
+
+.skeleton-title {
+    height: 45px;
+    width: 280px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background-color: #f0f0f0;
+}
+
+.skeleton-faq-list {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #E4E6E8;
+    border-right: 1px solid #E4E6E8;
+}
+
+.skeleton-faq-item {
+    background-color: #FFFFFF;
+    border: 1px solid #E4E6E8;
+
+    &:first-child {
+        border-top: 1px solid #E4E6E8;
+    }
+}
+
+.skeleton-faq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px;
+}
+
+.skeleton-faq-question {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex: 1;
+}
+
+.skeleton-faq-number {
+    height: 24px;
+    width: 60px;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    flex-shrink: 0;
+}
+
+.skeleton-question-text {
+    height: 24px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+}
+
+.skeleton-toggle-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    flex-shrink: 0;
+}
+
+/* Animation shimmer pour l'effet de chargement */
+.skeleton-shimmer {
+    background: linear-gradient(90deg, 
+        #f0f0f0 25%, 
+        #e0e0e0 50%, 
+        #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .faq-container {
+        padding: 24px 16px;
+    }
+
+    .faq-title {
+        font-size: 32px;
+    }
+
+    .faq-question {
+        gap: 16px;
+    }
+
+    .skeleton-faq-question {
+        gap: 16px;
+    }
+
+    .faq-number {
+        font-size: 24px;
+        min-width: 35px;
+    }
+
+    .skeleton-faq-number {
+        width: 50px;
+    }
+
+    .question-text {
+        font-size: 16px;
+    }
+
+    .skeleton-question-text {
+        max-width: 250px;
+    }
+
+    .faq-answer {
+        padding: 0 16px 0 75px;
+    }
+
+    .skeleton-title {
+        width: 220px;
+        height: 35px;
+    }
+}

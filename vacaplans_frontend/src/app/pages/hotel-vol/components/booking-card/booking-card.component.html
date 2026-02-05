@@ -1,0 +1,123 @@
+<div class="hotel-booking-container">
+  <div class="container-fluid">
+    <!-- Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="hotel-header">
+          <div class="header-icon">
+            <i class="fas fa-bed"></i>
+          </div>
+          <h1 class="header-title">Hôtel</h1>
+        </div>
+      </div>
+    </div>
+    <!-- Hotel Information Card -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="hotel-card">
+          <div class="row g-0">
+            <div class="col-md-6">
+              <div class="hotel-image-container">
+                <img [src]="bookingData.hotel.imageUrl" [alt]="bookingData.hotel.name" class="hotel-image"
+                  onerror="this.src='assets/images/hotel_vol.jpg'">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="hotel-info">
+                <h2 class="hotel-name">{{ bookingData.hotel.name }}</h2>
+                <p class="hotel-address">{{ bookingData.hotel.address }}</p>
+                <div class="hotel-rating">
+                  <i class="fas fa-star rating-star"></i>
+                  <span class="rating-value">{{ bookingData.hotel.rating }}</span>
+                  <span class="rating-reviews">({{ bookingData.hotel.reviewsCount }} reviews)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Details Card -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="booking-details-card">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="detail-content">
+                  <h3 class="detail-title">Depuis</h3>
+                  <p class="detail-value">{{ dateRange }}</p>
+                </div>
+              </div>
+            </div>
+
+            <hr>
+            <div class="col-md-12">
+              <div class="detail-item">
+                <div class="detail-icon">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div class="detail-content">
+                  <h3 class="detail-title">Détails</h3>
+                  <p class="detail-value">{{ bookingDetails }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Pricing Section -->
+    <div class="row">
+      <div class="col-12">
+        <div class="pricing-section">
+
+          <!-- Room Type Header -->
+          <div class="pricing-header">
+            <h2 class="room-type">{{ bookingData.pricing.roomType }}</h2>
+            <div class="average-price-row">
+              <span class="price-label">Prix moyen par nuit</span>
+              <span class="price-value">{{ bookingData.pricing.averagePricePerNight }} €</span>
+            </div>
+          </div>
+          <!-- Room Details -->
+          <div class="rooms-list">
+            <div *ngFor="let room of bookingData.pricing.rooms" class="room-item">
+              <!-- Ligne 1 : Titre -->
+              <div class="room-name">
+                <i class="fas fa-user room-icon"></i>
+                {{ room.name }}
+              </div>
+
+              <!-- Ligne 2 : Infos + prix -->
+              <div class="room-details-line">
+                <div class="room-nights">
+
+                  {{ room.nights }} nuits
+                </div>
+                <div class="room-price">
+                  {{ room.totalPrice }} €
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Taxes and Fees -->
+          <div class="fees-section">
+            <div class="fee-item">
+              <span class="fee-label">Taxes et frais</span>
+              <span class="fee-value">{{ bookingData.pricing.taxesAndFees }} €</span>
+            </div>
+            <div class="fee-item">
+              <span class="fee-label">Taxe de séjour</span>
+              <span class="fee-value">{{ bookingData.pricing.cityTax }} €</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

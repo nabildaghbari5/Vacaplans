@@ -1,0 +1,43 @@
+  <div class="form-wrapper">
+  <div class="form-search">
+      <div class="search-field">
+        <label for="location">Location</label>
+        <div class="input-with-icon">
+          <i class="bi bi-geo-alt"></i>
+          <input type="text" id="location" name="location" placeholder="New York, USA">
+        </div>
+      </div>
+      
+      <div class="search-field">
+        <label for="checkIn">Check In</label>
+        <div class="input-with-icon">
+          <i class="bi bi-calendar3"></i>
+          <input type="date" id="checkIn"  name="checkIn">
+        </div>
+      </div>
+      
+      <div class="search-field">
+        <label for="checkOut">Check Out</label>
+        <div class="input-with-icon">
+          <i class="bi bi-calendar3"></i>
+          <input type="date" id="checkOut"  name="checkOut">
+        </div>
+      </div>
+      
+      <div class="search-field">
+        <label for="guests">Guest</label>
+        <div class="input-with-icon">
+          <i class="bi bi-people"></i>
+          <div class="guest-select">
+            {{ searchParams.adults }} adults, {{ searchParams.children }} children
+          </div>
+        
+        </div>
+      </div>
+      
+      <button class="search-button" >
+        <i class="bi bi-search"></i>
+        RECHERCHER
+      </button>
+    </div>
+  </div>

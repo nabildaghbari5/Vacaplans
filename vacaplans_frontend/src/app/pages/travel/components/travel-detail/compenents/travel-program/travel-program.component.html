@@ -1,0 +1,24 @@
+<div *ngIf="!program; else programContent">
+  <app-travel-program-skeleton></app-travel-program-skeleton>
+</div>
+<ng-template #programContent>
+<div class="faq-container">
+  <h4 class="title">Programme du séjour</h4>
+  <div class="faq-list">
+    <div class="faq-item" *ngFor="let item of program"> 
+      <div class="faq-header" (click)="toggleFaq(item)">
+        <div class="faq-question">
+          <span class="faq-number">{{ item.jour }}</span>
+          <span class="question-text">{{ item.title }}</span>
+        </div>
+        <button class="toggle-btn" [ngClass]="{ open: item.isOpen }">
+          <span>{{ item.isOpen ? '×' : '+' }}</span>
+        </button>
+      </div>
+      <div class="faq-answer" [class.open]="item.isOpen">
+        <p>{{ item.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+</ng-template>

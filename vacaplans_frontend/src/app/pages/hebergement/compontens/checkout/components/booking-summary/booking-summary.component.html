@@ -1,0 +1,78 @@
+<div class="booking-summary">
+  <div class="hotel-header">
+    <h2>{{ hotel.name }}</h2>
+    <p class="hotel-address">
+      <i class="bi bi-geo-alt"></i>
+      {{ hotel.address }}
+    </p>
+  </div>
+
+  <div class="hotel-image">
+    <img [src]="hotel.image" [alt]="hotel.name">
+    <div class="image-nav">
+      <button class="nav-btn prev"><i class="bi bi-chevron-left"></i></button>
+      <button class="nav-btn next"><i class="bi bi-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <div class="booking-info">
+    <div class="info-item">
+      <div class="info-icon">
+        <i class="bi bi-calendar3"></i>
+      </div>
+      <div class="info-content">
+        <span class="info-label">Depuis</span>
+        <span class="info-value">{{ booking.startDate }} - {{ booking.endDate }}</span>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-icon">
+        <i class="bi bi-people"></i>
+      </div>
+      <div class="info-content">
+        <span class="info-label">Détails</span>
+        <span class="info-value">{{ booking.details }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="room-details">
+    <h3>Chambre Double</h3>
+    <div class="price-row">
+      <span>Prix moyen par nuit</span>
+      <span class="amount">{{ booking.rooms[0].price | number:'1.2-2' }} €</span>
+    </div>
+
+    <div class="room-list">
+      <div class="room-item" *ngFor="let room of booking.rooms">
+        <div class="room-info">
+          <i class="bi bi-person"></i>
+          <span>{{ room.type }}</span>
+        </div>
+        <div class="room-nights">
+          <span>6 nuits</span>
+          <span class="amount">{{ room.price | number:'1.2-2' }} €</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-row">
+      <span>Taxes et frais</span>
+      <span class="amount">{{ booking.taxes | number:'1.2-2' }} €</span>
+    </div>
+
+    <div class="price-row">
+      <span>Taxe de séjour</span>
+      <span class="amount">{{ booking.taxesSejour | number:'1.2-2' }} €</span>
+    </div>
+  </div>
+
+  <div class="total-section">
+    <div class="total-row">
+      <span>Total:</span>
+      <span class="total-amount">{{ booking.total | number:'1.2-2' }} €</span>
+    </div>
+    <button class="confirm-button">Confirmer et payer maintenant</button>
+  </div>
+</div>

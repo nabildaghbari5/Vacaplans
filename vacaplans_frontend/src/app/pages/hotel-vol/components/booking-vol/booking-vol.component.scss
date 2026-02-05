@@ -1,0 +1,317 @@
+.order-summary {
+    border-radius: 24px;
+    border: 1px solid #E5E7EB;
+    background: white;
+    padding: 24px;
+    font-family: 'Manrope', sans-serif;
+    margin-top: 2rem;
+    .icon-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem; // ou plus selon l'espacement souhaité
+        margin-bottom: 15px;
+
+        h3 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 600;
+            color: #05073C; // même couleur que le SVG si tu veux
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+
+
+}
+
+.flight-section {
+    margin-bottom: 24px;
+    border-top: 1px solid #E2E8F0;
+
+    .flight-item {
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
+        background-color: #fff;
+
+        .flight-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flight-date,
+        .flight-route {
+            font-size: 14px;
+            color: #64748B;
+        }
+
+        .flight-time {
+            font-weight: 500;
+            margin-bottom: 4px;
+
+            .duration {
+                font-size: 14px;
+                color: #64748B;
+            }
+        }
+
+        .flight-icon {
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+    }
+
+
+    .divider-with-button {
+        position: relative;
+        text-align: center;
+        margin: 40px 0;
+
+        .line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #E2E8F0;
+            z-index: 0;
+        }
+
+        .details-button {
+            position: relative;
+            z-index: 1;
+            background-color: #EB662B;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    }
+
+}
+
+.baggage-section {
+    padding: 16px;
+    margin-bottom: 24px;
+
+    .baggage-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .baggage-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+
+        i {
+            font-size: 20px;
+            color: #64748B;
+        }
+
+        .baggage-info {
+            flex: 1;
+
+            span {
+                display: block;
+                font-size: 14px;
+
+                &.included {
+                    color: #64748B;
+                    margin-top: 4px;
+                }
+            }
+
+            .passenger-baggage {
+                margin-top: 4px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                span {
+                    display: block;
+
+                    &.weight {
+                        color: #64748B;
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+
+
+@media (max-width: 768px) {
+    .order-summary {
+        border-radius: 0;
+        padding: 16px;
+    }
+}
+
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.modal-header {
+    border-bottom: none;
+    padding: 24px 32px 24px;
+    position: relative;
+
+    .modal-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #0F172A;
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .btn-close {
+        background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%23F97316' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E") center/1.5em auto no-repeat;
+        opacity: 1;
+        padding: 1rem;
+    }
+}
+
+.modal-body {
+    padding: 16px 32px 24px;
+    background-color: #ffffff;
+
+    .modal-description {
+        color: #0F172A;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 32px;
+        font-weight: 400;
+    }
+
+    .section-order {
+        margin-bottom: 32px;
+        position: relative;
+
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #eef0f4;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 16px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .email-notice {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            .info-item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 16px;
+                color: #0F172A;
+                font-size: 15px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                i {
+                    margin-right: 12px;
+                    font-size: 20px;
+                    color: #64748B;
+                    width: 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                span {
+                    font-weight: 400;
+                }
+            }
+        }
+
+        .traveler-info {
+            background-color: #F8FAFC;
+            padding: 16px 20px;
+            border-radius: 8px;
+
+            .name {
+                font-size: 15px;
+                font-weight: 500;
+                color: #0F172A;
+                margin-bottom: 8px;
+            }
+
+            .passport {
+                font-size: 14px;
+                color: #64748B;
+                font-weight: 400;
+            }
+        }
+    }
+
+    .confirmation-text {
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 32px 0 0;
+        font-weight: 400;
+    }
+}
+
+.modal-footer {
+    border-top: none;
+    padding: 0 32px 32px;
+    background-color: #ffffff;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    justify-content: flex-end;
+
+    .continue-btn {
+        background-color: #F97316;
+        border: none;
+        padding: 14px 24px;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        min-width: 240px;
+
+        &:hover {
+            background-color: darken(#F97316, 5%);
+        }
+
+        &:active {
+            transform: translateY(1px);
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+        }
+    }
+}

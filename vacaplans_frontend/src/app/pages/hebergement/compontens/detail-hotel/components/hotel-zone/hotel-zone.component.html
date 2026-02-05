@@ -1,0 +1,20 @@
+<!-- hotel-zone.component.html -->
+<div class="zone-content">
+    <h1>Découvrir la zone</h1>
+
+    <div class="address-section">
+        <p class="address">{{ address }}</p>
+        <a href="#" class="show-map-link">
+            Afficher la carte
+            <i class="bi bi-arrow-up-right"></i>
+        </a>
+    </div>
+
+    <div class="map-container">
+        <iframe width="100%" height="400" frameborder="0" style="border:0"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=2.3168,48.8163,2.3268,48.8263&layer=mapnik"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+</div>

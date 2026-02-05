@@ -1,0 +1,26 @@
+
+
+<div class="vol-container">
+  <div class="filter-section">
+    <app-vol-filter></app-vol-filter>
+  </div>
+  <div class="results-section">
+    <div class="results-header">
+      <div class="results-count">13 résultats sur 60</div>
+      <div class="sort-options">
+        <div *ngFor="let option of sortOptions; let i = index" class="sort-option"
+          [ngClass]="{ 'active': selectedSortIndex === i, 'inactive': selectedSortIndex !== i }"
+          (click)="selectSort(i)">
+          <span>{{ option.label }}</span>
+          <span class="price">{{ option.price }}</span>
+          <span class="duration">{{ option.duration }}</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="vol-list">
+      <app-vol-card *ngFor="let vol of vols" [vol]="vol"></app-vol-card>
+    </div>
+    
+  </div>
+</div>

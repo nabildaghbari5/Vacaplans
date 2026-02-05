@@ -1,0 +1,98 @@
+<div class="filter-container">
+  <h2>Filtrer Par</h2>
+
+  <!-- Prix -->
+  <div class="filter-section">
+    <h3>Prix</h3>
+    <div class="price-range">
+      <input type="range" [(ngModel)]="priceRange" min="125" max="3280" step="1">
+      <div class="price-inputs">
+        <input type="text" [value]="'125€'" readonly>
+        <input type="text" [value]="'3280€'" readonly>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nombre d'escales -->
+  <div class="filter-section">
+    <h3>Nombre D'escales</h3>
+    <div class="radio-group">
+      <label class="radio-item">
+        <input type="radio" name="escales" value="direct">
+        <span>Vol Direct</span>
+      </label>
+      <label class="radio-item">
+        <input type="radio" name="escales" value="max">
+        <span>Une Escale Au Maximum</span>
+      </label>
+      <label class="radio-item">
+        <input type="radio" name="escales" value="all" checked>
+        <span>Toutes</span>
+      </label>
+      <label class="radio-item">
+        <input type="radio" name="escales" value="auto">
+        <span>Afficher Les Vols  </span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Compagnie Aérienne -->
+  <div class="filter-section">
+    <h3>Compagnie Aérienne</h3>
+    <div class="checkbox-group">
+      <label class="checkbox-item">
+        <input type="checkbox" name="airline" value="asl">
+        <span>ASL Airlines France</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" name="airline" value="airalgerie">
+        <span>Air Algérie</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" name="airline" value="airfrance" checked>
+        <span>Air France</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" name="airline" value="easyjet">
+        <span>EasyJet</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" name="airline" value="egyptair">
+        <span>EgyptAir</span>
+      </label>
+    </div>
+    <button class="show-more">Afficher Plus <i class="bi bi-chevron-down"></i></button>
+  </div>
+
+  <!-- Heures de départ -->
+  <div class="filter-section">
+    <h3>Heures De Départ</h3>
+    <div class="time-range">
+      <label>Aller</label>
+      <input type="range"  min="0" max="24" step="1">
+      <div class="time-labels">
+        <span>00:00</span>
+        <span>23:59</span>
+      </div>
+
+      <label>Retour</label>
+      <input type="range" [(ngModel)]="departureTimeInbound" min="0" max="24" step="1">
+      <div class="time-labels">
+        <span>00:00</span>
+        <span>23:59</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Durée du voyage -->
+  <div class="filter-section">
+    <h3>Durée Du Voyage</h3>
+    <div class="duration-range">
+      <input type="range" [(ngModel)]="duration" min="3" max="28.5" step="0.5">
+      <div class="duration-labels">
+        <span>3,0 Heures</span>
+        <span>28,5 Heures</span>
+      </div>
+    </div>
+  </div>
+</div>  

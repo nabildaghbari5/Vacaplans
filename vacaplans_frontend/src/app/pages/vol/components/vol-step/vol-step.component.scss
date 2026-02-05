@@ -1,0 +1,93 @@
+// Styles existants pour la liste des vols
+
+.vol-container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  margin-top: 40px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.results-section {
+  .results-header {
+    margin-bottom: 24px;
+  }
+
+  .results-count {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+
+.sort-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sort-option {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &.active {
+    background: #f97316;
+    color: white;
+
+    .price,
+    .duration {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  &.inactive {
+    background: #FEF7F4;
+    color: #888;
+
+    .price,
+    .duration {
+      color: #bbb;
+    }
+  }
+
+  span {
+    display: block;
+  }
+
+  .price {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .duration {
+    font-size: 14px;
+  }
+}
+
+}
+
+.vol-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

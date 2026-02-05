@@ -1,0 +1,164 @@
+<div class="filter-bar">
+  <div class="filter-section">
+    <h3 class="filter-title">Filtrer Par</h3>
+    
+    <div class="price-filter">
+      <label class="filter-label">Votre Budget Par Nuit</label>
+      <div class="price-slider-container">
+        <input 
+          type="range" 
+          class="price-slider" 
+          [min]="priceRange.min" 
+          [max]="priceRange.max" 
+          [value]="priceRange.current" 
+          (input)="updatePriceRange($event)"
+        >
+        <div class="price-range-values">
+          <span>{{ priceRange.min }} €</span>
+          <span>{{ priceRange.current }} €</span>
+          <span>{{ priceRange.max }} €</span>
+        </div>
+      </div>
+      <div class="price-inputs">
+        <div class="price-input">
+          <label>MIN PRICE</label>
+          <input type="number" [value]="priceRange.min" disabled>
+        </div>
+        <div class="price-input">
+          <label>MAX PRICE</label>
+          <input type="number" [value]="priceRange.max" disabled>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Filtres Populaires</h3>
+    <div class="checkbox-list">
+      <div class="checkbox-item" *ngFor="let filter of popularFilters">
+        <input 
+          type="checkbox" 
+          [id]="filter.id" 
+          [checked]="filter.checked" 
+          (change)="toggleFilter(popularFilters, filter.id)"
+        >
+        <label [for]="filter.id">{{ filter.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Équipements De La Chambre</h3>
+    <div class="checkbox-list">
+      <div class="checkbox-item" *ngFor="let amenity of roomAmenities">
+        <input 
+          type="checkbox" 
+          [id]="amenity.id" 
+          [checked]="amenity.checked" 
+          (change)="toggleFilter(roomAmenities, amenity.id)"
+        >
+        <label [for]="amenity.id">{{ amenity.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Notes Des Voyageurs</h3>
+    <div class="radio-list">
+      <div class="radio-item" *ngFor="let rating of travelerRatings">
+        <input 
+          type="radio" 
+          name="travelerRating" 
+          [id]="rating.id" 
+          [checked]="rating.checked" 
+          (change)="toggleFilter(travelerRatings, rating.id)"
+        >
+        <label [for]="rating.id">{{ rating.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Type De Lit</h3>
+    <div class="radio-list">
+      <div class="radio-item" *ngFor="let bedType of bedTypes">
+        <input 
+          type="radio" 
+          name="bedType" 
+          [id]="bedType.id" 
+          [checked]="bedType.checked" 
+          (change)="toggleFilter(bedTypes, bedType.id)"
+        >
+        <label [for]="bedType.id">{{ bedType.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Activités De Loisirs</h3>
+    <div class="checkbox-list">
+      <div class="checkbox-item" *ngFor="let activity of leisureActivities">
+        <input 
+          type="checkbox" 
+          [id]="activity.id" 
+          [checked]="activity.checked" 
+          (change)="toggleFilter(leisureActivities, activity.id)"
+        >
+        <label [for]="activity.id">{{ activity.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Experience Voyageur</h3>
+    <div class="checkbox-list">
+      <div class="checkbox-item" *ngFor="let exp of travelerExperience">
+        <input 
+          type="checkbox" 
+          [id]="exp.id" 
+          [checked]="exp.checked" 
+          (change)="toggleFilter(travelerExperience, exp.id)"
+        >
+        <label [for]="exp.id">{{ exp.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Nombre D'étoiles</h3>
+    <div class="star-rating-filter">
+      <div class="star-item" *ngFor="let star of starRatings">
+        <input 
+          type="checkbox" 
+          [id]="star.id" 
+          [checked]="star.checked" 
+          (change)="toggleFilter(starRatings, star.id)"
+        >
+        <label [for]="star.id">{{ star.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+
+  <div class="filter-section">
+    <h3 class="filter-title">Quartier</h3>
+    <div class="checkbox-list">
+      <div class="checkbox-item" *ngFor="let neighborhood of neighborhoods">
+        <input 
+          type="checkbox" 
+          [id]="neighborhood.id" 
+          [checked]="neighborhood.checked" 
+          (change)="toggleFilter(neighborhoods, neighborhood.id)"
+        >
+        <label [for]="neighborhood.id">{{ neighborhood.label }}</label>
+      </div>
+    </div>
+    <button class="show-more">Afficher Plus</button>
+  </div>
+</div>

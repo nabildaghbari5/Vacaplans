@@ -1,0 +1,195 @@
+    .title {
+        font-family: Manrope;
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 23px;
+        line-height: 45px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        margin-bottom: 5px;
+        margin-top: 25px;
+    }
+
+    .travel-booking {
+        max-width: 1200px;
+        background-color: #ffffff;
+        padding: 25px;
+        margin-top: 10px;
+        border: 1px solid #E7E6E6;
+        border-radius: 15px;
+
+        .section-title {
+            font-family: Manrope;
+            font-weight: 600;
+            font-style: SemiBold;
+            font-size: 18px;
+            line-height: 28px;
+            letter-spacing: -1%;
+            margin-bottom: 20px;
+            color: #1E293B;
+        }
+
+        .radio-group {
+            .radio-item {
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+
+                .custom-radio {
+                    width: 1.25rem;
+                    height: 1.25rem;
+                    margin-right: 0.75rem;
+                    border: 2px solid #d1d5db;
+
+                    &:checked {
+                        background-color: #ea580c;
+                        border-color: #ea580c;
+                    }
+
+                    &:focus {
+                        box-shadow: 0 0 0 0.2rem rgba(234, 88, 12, 0.25);
+                    }
+                }
+
+                .radio-label {
+                    color: #475569;
+                    font-family: Manrope;
+                    font-weight: 400;
+                    font-style: Regular;
+                    font-size: 14px;
+                    line-height: 150%;
+                    letter-spacing: 0px;
+                    vertical-align: middle;
+                    text-transform: capitalize;
+                    cursor: pointer;
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .pricing-section {
+            margin-top: 3rem;
+            padding: 0;
+
+            .selected-hotel {
+                font-family: DM Sans;
+                font-weight: 700;
+                font-style: Bold;
+                font-size: 16px;
+                line-height: 20px;
+                letter-spacing: 0.1px;
+                text-align: center;
+                vertical-align: middle;
+                color: #475569;
+                margin-bottom: 0;
+            }
+
+            .pricing-table {
+                margin: 2rem 0;
+
+                .pricing-row {
+                    padding: 0; // Supprime le padding externe
+                    border-radius: 0;
+
+                    // On supprime la marge entre les lignes
+                    margin-bottom: 0;
+
+                    &.pricing-row-full-colored {
+                        background-color: #FEF7F4;
+
+                        .row {
+                            margin: 0;
+                            padding: 1rem 1.5rem; // On remet du padding à l'intérieur
+                        }
+
+                        .pricing-price {
+                            background-color: transparent !important; // Pas de box colorée pour le prix
+                            padding: 0;
+                            min-width: auto;
+                        }
+                    }
+
+                    // Ligne par défaut (impaires)
+                    .row {
+                        margin: 0;
+                        padding: 1rem 1.5rem;
+                    }
+
+                    .pricing-type {
+                        color: #374151;
+                        font-weight: 400;
+                        font-size: 1rem;
+                        line-height: 1.5;
+                    }
+
+                    .pricing-price {
+                        color: #374151;
+                        font-weight: 600;
+                        font-size: 1rem;
+
+                        &.pricing-price-box {
+                            background-color: #EB662B26;
+                            padding: 0.5rem 1rem;
+                            border-radius: 4px;
+                            display: inline-block;
+                            min-width: 120px;
+                            text-align: center;
+                        }
+                    }
+                }
+            }
+
+
+            .btn-reserve {
+                background-color: #ea580c;
+                border: none;
+                color: white;
+                padding: 0.75rem 2rem;
+                font-size: 1rem;
+                font-weight: 600;
+                border-radius: 4px;
+                transition: all 0.2s ease-in-out;
+
+                &:hover {
+                    background-color: #dc2626;
+                    transform: translateY(-1px);
+                }
+
+                &:focus {
+                    box-shadow: 0 0 0 0.2rem rgba(234, 88, 12, 0.25);
+                }
+            }
+        }
+    }
+
+    // Responsive design
+    @media (max-width: 768px) {
+        .travel-booking {
+            .pricing-section {
+                .pricing-table {
+                    .pricing-row {
+                        padding: 0.75rem 1rem;
+                        margin-bottom: 0.4rem;
+
+                        .pricing-type {
+                            font-size: 0.9rem;
+                        }
+
+                        .pricing-price {
+                            font-size: 0.9rem;
+
+                            &.pricing-price-box {
+                                min-width: 100px;
+                                padding: 0.4rem 0.8rem;
+                            }
+                        }
+                    }
+                }
+
+                .selected-hotel {
+                    font-size: 1rem;
+                    text-align: center !important;
+                }
+            }
+        }
+    }

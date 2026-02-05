@@ -1,0 +1,330 @@
+
+
+/* Styles pour les boutons de vue */
+.view-button {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.view-button i {
+  font-size: 18px;
+  color: #64748b;
+}
+
+.view-button.active {
+  background-color: #f97316;
+  border-color: #f97316;
+}
+
+.view-button.active i {
+  color: white;
+}
+
+/* Styles responsifs */
+@media (max-width: 900px) {
+  .form-search {
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .form-search .search-field {
+    width: 100%;
+    padding: 12px 0;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .form-search .search-field:last-of-type {
+    border-bottom: none;
+  }
+  
+  .form-search .search-button {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+}
+
+/* Styles existants */
+.hotel-listing-container {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex: 1;
+}
+
+.listing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.total-results {
+  font-size: 16px;
+  color: #475569;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.hotel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+/* Styles améliorés pour la vue en grille */
+
+.hotel-list.grid-view {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+/* Styles pour les cartes en mode grille */
+.hotel-list.grid-view ::ng-deep .hotel-details-container {
+  height: 100%;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-card {
+  flex-direction: column;
+  height: 100%;
+  border-radius: 20px;
+  border: none;
+  margin-bottom: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-image-section {
+  width: 100%;
+  min-width: auto;
+  height: 300px;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-details-section {
+  width: 100%;
+  padding: 16px;
+  border-radius: 0;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-info {
+  gap: 12px;
+}
+
+.hotel-list.grid-view ::ng-deep .header-section {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-name-rating {
+  width: 60%;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-name-rating h2 {
+  font-size: 16px;
+  margin: 0 0 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hotel-list.grid-view ::ng-deep .rating-section {
+  display: none;
+}
+
+.hotel-list.grid-view ::ng-deep .price-section {
+  text-align: right;
+  width: auto;
+  height: auto;
+}
+
+.hotel-list.grid-view ::ng-deep .price {
+  font-size: 18px;
+  line-height: 1.2;
+  height: auto;
+  width: auto;
+}
+
+.hotel-list.grid-view ::ng-deep .price-details {
+  width: auto;
+  height: auto;
+}
+
+.hotel-list.grid-view ::ng-deep .price-per-night,
+.hotel-list.grid-view ::ng-deep .total-price {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.hotel-list.grid-view ::ng-deep .location-badge {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.hotel-list.grid-view ::ng-deep .stay-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.hotel-list.grid-view ::ng-deep .stay-item {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hotel-list.grid-view ::ng-deep .stay-item svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hotel-list.grid-view ::ng-deep .span {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-description {
+  display: none;
+}
+
+.hotel-list.grid-view ::ng-deep .amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.hotel-list.grid-view ::ng-deep .amenity-item {
+  font-size: 12px;
+}
+
+.hotel-list.grid-view ::ng-deep .amenity-item i {
+  font-size: 14px;
+}
+
+.hotel-list.grid-view ::ng-deep .action-button-container {
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.hotel-list.grid-view ::ng-deep .action-button {
+  background-color: #f97316;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding-left: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+
+}
+
+/* Ajout des styles spécifiques pour correspondre exactement à l'image */
+.hotel-list.grid-view ::ng-deep .hotel-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-image-section {
+  position: relative;
+}
+
+.hotel-list.grid-view ::ng-deep .favorite-button {
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+}
+
+.hotel-list.grid-view ::ng-deep .nav-button {
+  width: 30px;
+  height: 30px;
+}
+
+.hotel-list.grid-view ::ng-deep .nav-button.prev {
+  left: 10px;
+}
+
+.hotel-list.grid-view ::ng-deep .nav-button.next {
+  right: 10px;
+}
+
+/* Ajout du badge de notation sur l'image */
+.hotel-list.grid-view ::ng-deep .hotel-image-section::after {
+  content: "★ 4.36 (572 reviews)";
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-image-section:nth-child(2n)::after {
+  content: "★ 4.56 (572 reviews)";
+}
+
+.hotel-list.grid-view ::ng-deep .pagination-dots {
+  display: none;
+}
+
+.hotel-list.grid-view ::ng-deep .hotel-details-section {
+  padding: 12px 16px;
+}
+
+.hotel-list.grid-view ::ng-deep .dot-separator {
+  display: none;
+}
+ 
+.hotel-list.grid-view ::ng-deep .action-button {
+  display: block;
+  text-align: center;
+  border-radius: 15px;
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  .hotel-listing-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hotel-list.grid-view {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,30 @@
+ <div class="section">
+  <div class="row align-items-start">
+    
+    <!-- Col gauche -->
+    <div class="col-12 col-lg-8">
+      <div class="checkout-content">
+        <div class="travel_information">
+          <div>
+            <button>Se connecter</button>
+            <button>Créer un compte</button>
+          </div>
+        </div>
+        <app-checkout-steps></app-checkout-steps>
+      </div>
+    </div>
+
+    <!-- Col droite -->
+    <div class="col-12 col-lg-4" >
+      <app-travel-summary   *ngIf="media && media.length > 0"
+        [travel]="travel"
+        [media]="media" 
+        (pay)="finalizeReservation($event)"
+       ></app-travel-summary>
+    </div>
+    
+  </div>
+ </div>  
+ 
+
+ 

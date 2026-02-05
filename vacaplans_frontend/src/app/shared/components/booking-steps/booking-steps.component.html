@@ -1,0 +1,31 @@
+<div class="section">
+  <div class="booking-steps">
+    <div class="steps-container">
+      <div class="steps-progress">
+        <div *ngFor="let step of steps" class="step" [class.active]="step.isActive" [class.completed]="step.isCompleted"
+          (click)="goToStep(step.id)">
+          <div class="step-indicator">
+
+            <div class="step-number">
+              <ng-container *ngIf="!step.isCompleted; else checkIcon">
+                {{ step.id }}
+              </ng-container>
+              <ng-template #checkIcon>
+                <i class="bi bi-check-lg"></i>
+              </ng-template>
+            </div>
+
+
+            <div class="step-title">{{ step.title }}</div>
+          </div>
+          <div class="step-line" *ngIf="step.id < steps.length"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-links" *ngIf="isVol">
+      <a href="#" class="auth-link">Se connecter</a>
+      <a href="#" class="auth-link create">Créer un compte</a>
+    </div>
+  </div>
+</div>

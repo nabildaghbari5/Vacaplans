@@ -1,0 +1,57 @@
+.travel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+
+}
+
+.travel-title {
+  font-family: Manrope;
+  font-weight: 300;
+  font-style: Medium;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #737373;
+}
+
+
+.view-toggle {
+  display: flex;
+  background-color: #ffffff;
+  border: 1px solid #EB662B;
+  border-radius: 6px;
+  overflow: hidden; // pour que les coins arrondis s'appliquent aussi aux boutons
+}
+
+.view-button {
+  width: 50px;
+  height: 30px;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #EB662B;
+  font-size: 1rem;
+
+  transition: background-color 0.2s;
+}
+
+.view-button i {
+  font-size: 18px;
+  color: #EB662B;
+}
+
+.view-button.active {
+  background-color: #EB662B;
+  border-color: #EB662B;
+}
+
+.view-button.active i {
+  color: white;
+}

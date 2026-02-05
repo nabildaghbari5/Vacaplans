@@ -1,0 +1,18 @@
+<div class="vol-detail">
+  <app-search-bar></app-search-bar>
+  <app-booking-steps
+    [steps]="steps"
+    [isVol]="false"
+    (stepChange)="onStepChange($event)">
+  </app-booking-steps>
+  <div [ngSwitch]="currentStep">
+    <div class="section">
+    <app-hotel-browser  *ngSwitchCase="1"></app-hotel-browser>
+    </div>
+    <app-detail-hotel *ngSwitchCase="2" [showFaq]="false"></app-detail-hotel>
+    <div class="section">
+    <app-vol-step *ngSwitchCase="3"></app-vol-step>
+    </div>
+    <app-customization *ngSwitchCase="4"></app-customization>
+   </div>
+</div>

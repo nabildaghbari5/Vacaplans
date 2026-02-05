@@ -1,0 +1,193 @@
+<div class="order-summary">
+  <h3>Votre commande</h3>
+  <!-- Flight Details -->
+  <div class="flight-section">
+    <div class="flight-item">
+      <div class="flight-header">
+        <h4>Aller</h4>
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink">
+          <rect width="48" height="48" fill="url(#pattern0_686_2343)" />
+          <defs>
+            <pattern id="pattern0_686_2343" patternContentUnits="objectBoundingBox" width="1" height="1">
+              <use xlink:href="#image0_686_2343" transform="scale(0.0010661 0.0016)" />
+            </pattern>
+            <image id="image0_686_2343" width="938" height="625" preserveAspectRatio="none"
+              xlink:href="data:image/png;base64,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" />
+          </defs>
+        </svg>
+
+      </div>
+      <div class="flight-date">
+        <span>Sam. 24 mai 2025</span>
+      </div>
+      <div class="flight-time">
+        <span>07:05 - 10:30</span>
+        <span class="duration">(2h25)</span>
+      </div>
+      <div class="flight-route">
+        <span>TUN Tunis - CDG Paris</span>
+      </div>
+    </div>
+
+    <div class="flight-item">
+      <div class="flight-header">
+        <h4>Retour</h4>
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink">
+          <rect width="48" height="48" fill="url(#pattern0_686_2343)" />
+          <defs>
+            <pattern id="pattern0_686_2343" patternContentUnits="objectBoundingBox" width="1" height="1">
+              <use xlink:href="#image0_686_2343" transform="scale(0.0010661 0.0016)" />
+            </pattern>
+            <image id="image0_686_2343" width="938" height="625" preserveAspectRatio="none"
+              xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA6oAAAJxCAMAAAB8LL90AAAACXBIWXMAAAsTAAALEwEAmpwYAAABI1BMVEVHcEzJAADMAADIAADJAADAAAB9AADMAAC/AACbAADGAADLAAC/AADMAADGAADMAADGAADGAADHAADOAADKAADKAADLAADOAADHAADNAACzAADJAACRAACwAAC9AACnAADJAADJAADMAADQAADLAADQAACuAADPAADAAADJAADJAADOAADJAADJAADJAADPAAC+AAAvAADLAADNAADEAADUAADLAADKAADHAACxAADPAADLAADUAADKAACUAADQAADTAADNAAB7AADQAADUAADTAADGAADGAADLAADrHyjqHiftISzwJi/rHyrrHyfuIy3tISrrHifrISrsISrvIy7wJC/rHynwJTDuIiztISvTAADOAAD0KTbMAADyJzPuIyzQAADINPmFAAAASXRSTlMAq+tyr24S9mkdJfZj8G38Kh8vs/C04eV3dyKnFxYkH92tNMq5oRzEJ6J9vewa5vpfAYOVZ0z5O3ANRIxR6hrc7LcH1FX12Gx0RTx92wAAEyhJREFUeNrs3X1z1NYVB+AYY/yCAdvgN95sKMGFaSCBMEAoSdu0ZSSh1a7Wu2vsYPv7f4oaQieAIfba0u7V6nlm+Z859/zmIqRz7zffAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCSlbeTFbAzY6Wot6mtzd7r8PWWV60VdXZxK4qrIM+WZJUaW11P4qgCWnG+uTxvvair+eXNvBJRfZfV7IznVWpq4UKWx61IViFs9/Yqk9Tfs3phwaJRQ2NJWp2kvs/q3j2rRv0sHiS1EUVVymqa3LJu1M1su2JJjaLGQVbHrBz18m2zW7Ggvg9rmnhnQ708r+pf/F/WDgAAAAAAGLa5iYlzdf+taAOCN9GkmU3O6QTCVpWTG8o+F8JMHGEbr8jJDeZXqbfVpSwX1Q/zq/4NTLDen7HSktQP86u3dQRhmjmTSepH86vXtARBuvk+qQ1+F3fNrxKkJ9ubSbeb8kG3+yb75Tt9QXBu3F6b5hM3n4oqAAAAAAAwMDe29x+Geav4/hOrA3+4v/zbbqcT2p3ind7uhrWBj40vZd3gZke7+fdWBg5lNawP9hutqH3HusDhrIY1BtdK2/ZU+ILV5ZD2VXsqfM18QEOrB0mdtSLwZeEMmB8kdcp6QOhZlVQ4RlaHT1LhCHOTWRIASYWjrEwN3yPLAAAAAAAAAFTe34s/4uVKWpX7rcatP9WxWvQRL70sr0pUty5af6qjhCNeKhLVOFlftf5UKqv1vOc8zjeX560/FcrqelLLqLbiPDszY/2pjotbUUtWIXxTbVmFimS1UUfvsnphzvpToefVNErrqNtNNn+9Yf2pkLXpmrr59DurDwAAAAAABODxzonmUx/ub3vbAQM009vte3C109n97T8LageDdCXpfzY13bugcDBYZ7M+h+Farbj9YE7hYLCm+p1bbbXb2VV1gwH7OY37GyGL20uSCoMXNfqKap5s3lU0GEJU+9xT11fUDEKP6sGeatATgo+qPRWGpp8XqlHTcyoMa1dtNpPm8f4082n1giF5fG5iauJ4fyZ8TQgAAAAAUCFXp/nEmp4gQAtvk27Kx6J0XF8QnGtZHjf4RLR1UWMQmNlmGtfy5sY//dA5WbevEpbxrShuyObnUc2zJVklJHMP+j2spTZ3JS+tag/CMbaXi+qXs7q5PK8/CMWPmQfVr++rZ2Z0CGG4v36CE4BrI81e3tQjBGF7t5fxVb3d/duahAA8+fXyWf7E5Y1/6BIAAAAAoGIWxqeO9uzFv1UKhmn8ZZYcabO38VypYIimtpL86G91kgd/VSoYZlLbUXzUh7+NOM0MV8OQk9o6+lv1NFlUKhii2WMkNYrzvXtKBUO0eJykNjyownDdepO2jjGq6UEVhmosSY8+SKkV58kttYJhJrV7nJHqPJtUKxiaH/652+u8PobessMPYHi+3d6ZPJadR4oFAAAAAAAA1MqGo7dLsHhfZ1GsS5tutChDMqW3KNK14xzOQv+itqxSoFuJWxlLutUx2jIpSGEW3xxj6o0TiZN195pTkNm2pJYXVfeaU5Txraglqe41J3TzS+4kL1eeXZjTZ5zWT9u9rEmpMlcQcHpPXtyYmDjnV+pvxcU+AAAAAADAYfen+vbqsbLBgN1J+tfbUTcYrB+ztP9v5DJXH8Ngrfw36XucphHnP6scDFSW5HHfA11prnAwSD9c68b9n/sQN8eUDgbpWZY2TnKigYOCYKCuJCc496EVpx5VYZBeZf0/qL47e6SpdDDgTfUEBxTG2RWlgwG6eJJXqgc6l9QOBmhnt9N5fQK7d9QOBuf59sPJE9m5rXgAAAAAAACn8pdLk4Tk0oam5Avudjq914Sj18nOaksOO992M1tg0jdOweGQZ1necudpUBpx2v5eZ/KZk43UUGpWW1Hbx9Uc2lRj2QjvZnP7Kp8/qdpUQ91XPa/ykesHm2qDALXSN/4fmD/s7HW7KQHqdpNsWYPyf0/XpgnVzZ80KAAAAAAAjLQCBlX3VRHKNt479aBqL1NGKNv55PSTlZEyQsnubp1+pqYVrSkklGsxO/1MTdy+rpBQrivJ6QdVXVoOZbuaFDBTHjuwC0o2W8RMebx1XiWhVG83CzioJc7bKgml+ltWQFRbLW9rIPxH1XeUEsr0ol3QgV1P1RIAAAAAAAAYRQttNzhVW3dFF9fC2bbr36p9U1yU/qyN6yBPRbXqWW1q4xqYTuOGbq+2uP1yQSePvKnETeWVv9c8zyZ18sgba4pq5aMa54kjOEZemorqCGQ1bc/q5REXxYyCaOuZZh7tt6pJk5HQ2Xex+Uh7/mji3ITfCPxePXqinQEAAAAAoHp+uXy2cBvKCkV728uKt6iuULA8L/4btzS7qLBQrHe3QhU96RwnSzMqC8VGtYxJZ+OTULC1qGF8EsI3XcrBSi2Pq1Cs6+1SBss9rvI/9u6+rWlkjeO4QCtFCgUFBURU8AEFdRHF9YFdWXfXTcbJ5KFJ2mKR9/8qToPXXnv2nJBUSJpJ8/1cu/tvlpn5MaSd+x5kq55Tu5bB62qL0QUyk1cTtMHrapcOIkBmmh3TyoVjGgGNpIGsfBKBzEngeW8ZYCAbv23P5GfzDgMMAAAAAAAAAACQ5N1WDVWwxVovuQ2FaqCJTsnNBNyhVglc6lh2uZSWQzuWY3SoIC43VnFFmOLPFZY7UYX+UXWFYrkTVWjPMU139zoLvsRRtVARjqvmWPDllVu5KnQTBEL1WPGl9WYG1XH3zTOWPAAAAAAAAAAAmtms16+O/J81xh34QULZoyf6pRunHXnxQ31yh3WGS1tSBVRPup44Ktcw1brywuWCluxS2I1La/nm6I+OO6YUh82FUiXVvHhUTen9xErDJU20zQLqPCzTFcJuViKpZ4Xd3gOWGi5nWZkF1WSZhjhcflSBpEY/LvsqLqshTKfAaudOa70CSWVfxeWtCdcsrtrZdD0129we96R+31dpRIZLWRJFRfX7B0zRS+vEo3FP6tm+2mC1oXwvq/+9tUq3M9sY76RGPylZxaX84mrQpjbaWmtaJtXOsFOyIckqLsHWo/2774dbm7qNzVboZ/ozhi9Zb7iw98ua3KtytPWxtqDV0Hz49SjbH3HnFh1TAAAAAAAAAAAAgHLaP55G1fWnCIL+fg6/+F9QaWFb0VVGf2tCmqg62b1PFLQ3W1x9OTRhmVI84a5k3c0r12SxklU1TRZ0dyiIKlk1XbW7QRj0diR4V0PUP8deJw16E8AZtU8atPa+AURW9heJAwAAAAAAAAAA/+v6DKpo4x1rv1zqnkTlBIFQt1j8pdLwDMdC1ZhSUJVWLvMdgwq1StakTbD4S2XqHlUvJBX6W71JLSlJhf4Wb7VdOjSQVOju2qQiqSQV2luYI6nVTCqf/Zbs5MOTby6dCSrYO1DcZvGXytutUNGVoII6E5us/lL5/f3PNCWooqesfQAAAAAAAAAAAGBIr19OXa03GvXoP6iOaMIH/2r4D9/3nuNdL1S2ELZtc36nSqIJt7UkuNf8HBtRWQ2gz9lk6n3OQQkcqM0jqwBZJasgq1VDwxaQ1XJYvdnmsyXoIyCr52Z1jvpyaESFW2+JZazrUxwLgEY+//qBVAIAAAAAAAAAMCKLe4wB8IN6p8fTyVqPs3+osjnWqIlfyEBJbN4+Cf0vCUJfZX4r0cIh17vqQtYJQUlcfyKCkdf+Lt7k0nRNjsobXoMQlGZfFdK0kuseMr9DbKpjJD0TI+OQ1RK5n57V6YWMn9m0JVnVJatNMlAWE2lZddXktWwfuVcbPJPPljTJKp3IyrOvdhOz6uSQ1SvRjcxkVYusyi73mZdGbZDV5M+Wvk0uZvx51hwfA9OFAT+eVeWHCV/Z+P7J148ZN1eOPga2oIM8PjlEXh63Uo5CvDjtZVz8u9IJJHQQBF3VIwM4/2/gGeji7ptnLEgAAAAAAAAAAAAAwHhZ7KUVvTiyn/EzP/TS+sagwlo7xDJedJA+qZjUcdVBxo9cPTk5SWwcg+oKff+AVMY7SN5XHdMVtYwfeXc3rXEMqstVLVIZ74lwkwtYZfZtPpZdw3SoYEX83kDpzzn6KY0hHEOuZ/3Mddtz6eKC+L1BUP5+jpTmaIZl2GuZP3RJSbZVxJe/d2ukMl7UcCn5/eH5dtbP3JzwDF7MECuwaQF13rtjyp3w7bD3W+YPbQognmq/JJXxnqbdCf8+hzvhXzaAeCv7i6QSAAAAAAAAAAAAmhqilrQ/lcuTr/3RO32hTdHk8WnvhnaT87D3gmJR/O2vkzClnrCtHuTz6NUXX7WoY/VPBo50nJzpvIcn9P1pMlAW9dRKUun9lNOzP+8KDY4FG2K3ua3l3KzkPzyumrtOCEriqhCJl6FajuE9yOvhr7yzpztFlV+ZrhDeK23nJrr/3cl3BAZZJQNlsXJTJV9c7OS3r1650phVnjv49e4UE1S11NB4avbui5zvqT3L6gIhKInFSZW6r+ZYo7TeEtHWOuKwOs5ZUOc1n5tDYRq5ZzXzW+uRl4W51H0119rfteaSEiPdWqOgemp2XvupWekYjpV7Vp+vEYKySMlq/nX68wdidG+t34PaWi/DzDS9nF9Xo6x63RkyUBazyk2r08+7p8bfb62jaJJXlqAO1MQIBsUxyGpptNp+4jesfniS+9fl6/2o/0T+nWdVpzRBHeinzEw2gxJuk4Gy2GmlnejpPcz//6LRH0E/9+VH4zUzmZzX6j0jAwAAAAAAAAAAAACAsfLs1k4t2fJTRqkIG39sHdUqaWeB2Y/zMvRVMtFglIqwtxWqSmo/X2H249QDJ6XFiddklAqxLoOggnc6uqJ9l8mPk9bDJd9ScyS5HVX2Vuz698HO4e0y9bGm7rWTsyq7XAlfkPnnFbz+3XHVNO3aYq3eSqw1t0wpJhilYizUXMOxrIrtq666zdTHOuu3lFhqLhi6wt5YPSkr974a2K+Y+fjf3bPt5E/l/LDHKBWl1lHhl2rxw5A/gc/xOOXLrhufHjJIRXnUn66c433mHQAAAAAAAAAAANp6uPq5kezpHqNUnN97p8dj/oUqkzyc/V7YFok6NUapQJs3vp6c+ON7Tin057hVcjiLhynngaV4wpmvIk0t2cY4l6uqm5SWD+faZFqdjZpmlArVtEXeF5wXWVYj2neY46Gk3JVsRbfUs68WO0XNJWGYo777fXSl5ffYV4eUnNWonHCOQSpYw+1G3TussSwtF2KdGR7ul/ZkalZ3NximosM623HlOG6tg33V4LbmbP4G5pZ6PTyqed2za87H8Q9h1lc2fwM7/N7TZGs9EGJM08r6+oGsWkkMg/cJvdI6Xhx7jbkdTl8EMpEnaAyhT1rtsWvdHXJuaUh7azMptt8xStqoL4/bhRg3ttgKAAAAAAAAAACIPGMIgDK4cypSz4BxdW1lvXr9ZvvuzIit0TQo1lrXSCu16lJnU1mvP/ZEV30TwRk5CoHoM+6x1qWRXBfJNdMVN9M88AKhOq7z/fiulS/TVS0GPVbDk4nX3DvUmmOmUZv1DBkF9nte823qwuXc8Za7Mmnoo1rzJUYJV678EgU297w6puwuM9ixJoSbklXvG6OEfzZY17BzzKtlSq/BQMc6UG7SiDsO76v4t3qe+6vlGJJ66Xh9mTzYjhS9RYYJ//8C+09eM8V3hEAeebVF1jqCsQUyz2u9kbmn1J4DAAAAAAAAACrpQ++8G+6PPzE6gD7+OgljL7j3v9IOHRdxo6fs5Nqtfx8qNB4zZsNpyPgL7n1uM8fFvHqu5NDnhC3pNRmyIbPaiSu0Mb8QVVzQwoSKrshyhjyqT1nNsObvxdzpSFRxCVP/ae9eepqIwjAAJ9BEpfGaVoIkxhtaVrhwYYwIuutMp5M5vRuh/f+/QoYdMLTHtIMsnucnvJk38yUz5zutsqxxU3DRnT6RWGSuL4c3uqqqrDkFz2On4CR9syewOHu7N96rqsp6OvuxL9YkDHcduYz0fOt6V1WVdX09TrOk6MdsV8q3duQVZ+d6V1WV9bXTEDMFl119/EJc/9BVH2vYrFdxU/BFV+eH0or0rDm8ciP8uV8g2IDtcgqOMLZhNN6nqzfCn0iEzUzBaR5hNHkvK/ivU/CHRoyfJ99lBQAAAAAAF04XR5cbWxa/ZAH32eLP+ajXm+SSoDavv3UexXP11C2a83F5MZ8gqM9Bms/TcRanm3YkVuXd4eUv1oKgTl9aabnWq+ivlgyO5VXtLM0SVaVmD8Os3MEUcUou5GfiqrafZn0pUHtZm9PylNyq8+dFEmafpVXt7WwgBOr3sd2ahqwolre1SLphW1jVGm6R5o7a2giDwcpDrV0P5G1OfVflrvxohJCPJr0lRpYdwL1oa/vpg6WOfh9ICQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFjqL6fuvnhDd0rcAAAAAElFTkSuQmCC" />
+          </defs>
+        </svg>
+
+      </div>
+      <div class="flight-date">
+        <span>Sam. 31 mai 2025</span>
+      </div>
+      <div class="flight-time">
+        <span>22:05 - 23:35</span>
+        <span class="duration">(2h30)</span>
+      </div>
+      <div class="flight-route">
+        <span>CDG Paris - TUN Tunis</span>
+      </div>
+    </div>
+
+    <button class="details-button" (click)="openBaggageModal(baggageModal)">
+      Détails du voyage
+    </button>
+  </div>
+
+  <!-- Baggage Section -->
+  <div class="baggage-section">
+    <h4>Bagages</h4>
+    <div class="baggage-list">
+      <div class="baggage-item">
+        <i class="bi bi-handbag"></i>
+        <div class="baggage-info">
+          <span>Objet personnel</span>
+          <span class="included">inclus pour tous les passagers</span>
+        </div>
+      </div>
+
+      <div class="baggage-item">
+        <i class="bi bi-briefcase"></i>
+        <div class="baggage-info">
+          <span>Bagage à main</span>
+          <span class="included">1 x 8 kg inclus pour tous les passagers</span>
+        </div>
+      </div>
+
+      <div class="baggage-item">
+        <i class="bi bi-suitcase"></i>
+        <div class="baggage-info">
+          <span>Bagage en soute</span>
+          <div class="passenger-baggage">
+            <span>Makrem Ellouze</span>
+            <span class="weight">1 x 25 kg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price Summary -->
+  <div class="price-section">
+    <h4>Aperçu des tarifs</h4>
+    <div class="price-details">
+      <div class="passenger-price">
+        <span>Makrem Ellouze</span>
+        <span class="amount">444 €</span>
+      </div>
+
+      <div class="price-breakdown">
+        <div class="price-item">
+          <span>Prix par adulte</span>
+          <span>106 €</span>
+        </div>
+        <div class="price-item">
+          <span>Bagage en soute</span>
+          <span>160 €</span>
+        </div>
+        <div class="price-item">
+          <span>Billet flexible</span>
+          <span>-33 €</span>
+        </div>
+        <div class="price-item highlight">
+          <span>Taxes et autres frais</span>
+          <span>145 €</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="additional-services">
+      <h4>Les services supplémentaires</h4>
+      <div class="service-item">
+        <span>Assurance voyage</span>
+        <span>36 €</span>
+      </div>
+    </div>
+
+    <div class="total">
+      <div class="total-row">
+        <span>Montant total:</span>
+        <span class="total-amount">454€</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="confirm-button">
+    Confirmer et passer à la paiement
+  </button>
+</div>
+
+
+<ng-template #baggageModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Vérifiez vos informations</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+  </div>
+  
+  <div class="modal-body">
+    <p class="modal-description">
+      Veuillez vérifier vos coordonnées et vous assurer que votre nom correspond exactement à celui qui figure sur votre passeport ou votre carte d'identité, faute de quoi l'embarquement pourra vous être refusé. Aucune modification ne peut être effectuée après confirmation.
+    </p>
+
+    <div class="section-order">
+      <h5 class="section-title">Coordonnées</h5>
+      <p class="email-notice">La confirmation de réservation et toutes les mises à jour seront envoyées à cet e-mail.</p>
+      
+      <div class="contact-info">
+        <div class="info-item">
+          <i class="bi bi-envelope"></i>
+          <span>E-mail : {{userEmail}}</span>
+        </div>
+        <div class="info-item">
+          <i class="bi bi-telephone"></i>
+          <span>Numéro de téléphone: {{phoneNumber}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-order">
+      <h5 class="section-title">Informations voyageurs</h5>
+      <div class="traveler-info">
+        <div class="name">{{passengerName}} - Adulte</div>
+        <div class="passport">Numéro de passeport : {{passportNumber}}</div>
+      </div>
+    </div>
+
+    <p class="confirmation-text">En continuant, vous confirmez que les informations fournies sont correctes.</p>
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn continue-btn" (click)="continueToPayment()">
+      Continuer vers le paiement
+    </button>
+  </div>
+</ng-template>

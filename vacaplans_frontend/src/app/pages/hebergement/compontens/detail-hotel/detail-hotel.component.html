@@ -1,0 +1,75 @@
+
+
+<div class="section">
+  <app-hotel-breadcrumb [hotelName]="_detailHotel?.name"></app-hotel-breadcrumb>
+  <app-hotel-header [hotel]="_detailHotel"></app-hotel-header>
+  <app-hotel-gallery [images]="_detailHotel.media"></app-hotel-gallery>
+
+  <!-- detail-hotel.component.html -->
+
+  
+<div class="content-wrapper" [ngClass]="{'with-booking': showBooking, 'full-width': !showBooking}">
+  <div class="main-section">
+    <div class="main-content">
+      <div class="nav-container">
+        <ul ngbNav #nav="ngbNav" class="nav-tabs">
+          <li [ngbNavItem]="'presentation'" class="nav-item">
+            <a ngbNavLink>Présentation</a>
+            <ng-template ngbNavContent>
+              <app-hotel-presentation [hotel]="_detailHotel"></app-hotel-presentation>
+            </ng-template>
+          </li>
+          <li [ngbNavItem]="'services'" class="nav-item">
+            <a ngbNavLink>Services et équipements</a>
+            <ng-template ngbNavContent>
+              <app-hotel-services></app-hotel-services>
+            </ng-template>
+          </li>
+          <li [ngbNavItem]="'zone'" class="nav-item">
+            <a ngbNavLink>Découvrir la zone</a>
+            <ng-template ngbNavContent>
+              <app-hotel-zone></app-hotel-zone>
+            </ng-template>
+          </li>
+        </ul>
+        <button class="select-room-btn">Sélectionner une chambre</button>
+      </div>
+      <div [ngbNavOutlet]="nav" class="nav-content"></div>
+    </div>
+    <app-hotel-rooms></app-hotel-rooms>
+  </div>
+
+  <!-- Colonne droite -->
+  <app-hotel-booking 
+    class="booking-section" 
+    [booking]="_detailHotel?.booking" 
+    *ngIf="showBooking">
+  </app-hotel-booking>
+</div>
+
+</div>
+
+<div class="section">
+  <div class="section-header_hotel_detail">
+    <div class="detail_hotel_information">
+      <h2 class="hotel_detail-title">Vous pourriez aussi aimer ...</h2>
+      <p class="hotel_detail-subtitle">Les coups de coeur des voyageurs du monde entier </p>
+    </div>
+
+    <div class="hotel-list" [ngClass]="{'grid-view': viewMode === 'grid'}">
+      <app-hotel-card *ngFor="let hotel of limitedHotels" [hotel]="hotel"></app-hotel-card>
+    </div>
+  </div>
+</div>
+
+
+<!--Rewiews-->
+
+<div class="section">
+  <app-hotel-reviews></app-hotel-reviews>
+</div>
+
+<div class="section" *ngIf="showFaq">
+<app-hotel-faq></app-hotel-faq>
+</div>
+

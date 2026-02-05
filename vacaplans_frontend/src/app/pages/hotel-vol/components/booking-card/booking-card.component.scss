@@ -1,0 +1,423 @@
+// styles.scss (ou styles.custom.scss)
+@import 'node_modules/bootstrap/scss/functions';
+@import 'node_modules/bootstrap/scss/variables';
+@import 'node_modules/bootstrap/scss/mixins';
+
+// Variables personnalisées basées sur la maquette
+$primary-orange: #f97316;
+$star-yellow: #fbbf24;
+$text-primary: #1f2937;
+$text-secondary: #6b7280;  
+$text-muted: #9ca3af;  
+$border-color: #e5e7eb;
+$background-light: #f8f9fa;
+$card-background: #ffffff;
+$details-background: #f9fafb;
+$card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+$card-border-radius: 1.5rem;
+
+
+.hotel-booking-container {
+  padding: 1.5rem 0;
+  background-color: #ffffff;
+  min-height: 100vh;
+  border: 1px solid #ddd; // couleur de bordure légère et élégante
+  border-radius: 22px; // coins arrondis
+  margin-bottom: 15px;
+
+  @include media-breakpoint-down(md) {
+    padding: 1rem 0;
+  }
+}
+
+// Header Section
+.hotel-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $border-color;
+
+  .header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: $text-primary;
+    border-radius: 0.5rem;
+    color: white;
+    font-size: 1.25rem;
+  }
+
+  .header-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin: 0;
+
+    @include media-breakpoint-down(md) {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.hotel-card {
+  background: $card-background;
+  overflow: hidden;
+  margin-bottom: 2rem;
+
+  .row {
+    margin: 0;
+  }
+
+  .hotel-image-container {
+    height: 200px;
+    overflow: hidden;
+    padding: 0;
+
+    @include media-breakpoint-down(md) {
+      height: 200px;
+    }
+  }
+
+  .hotel-image {
+    width: 100%;
+    height: 100%;
+    border-radius: $card-border-radius;
+
+    @include media-breakpoint-down(md) {
+      border-radius: $card-border-radius $card-border-radius 0 0;
+    }
+  }
+
+  .hotel-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include media-breakpoint-down(md) {
+      padding: 1.5rem;
+    }
+  }
+
+  .hotel-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: $text-primary;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    font-family: Manrope;
+
+    @include media-breakpoint-down(md) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .hotel-address {
+    font-size: 0.8rem;
+    color: $text-secondary;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    font-weight: 300;
+
+    @include media-breakpoint-down(md) {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .hotel-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    width: fit-content;
+    border: 1px solid $border-color;
+
+    .rating-star {
+      color: $star-yellow;
+      font-size: 0.8rem;
+    }
+
+    .rating-value {
+      font-weight: 700;
+      color: $text-primary;
+      font-size: 0.8rem;
+    }
+
+    .rating-reviews {
+      color: $text-muted;
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+  }
+}
+
+// Booking Details Card
+.booking-details-card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: $card-shadow;
+  padding: 1.5rem;
+  border: 1px solid $border-color;
+
+  @include media-breakpoint-down(md) {
+    padding: 1rem;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.5rem 0;
+
+
+    .detail-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background-color: rgba($primary-orange, 0.1);
+      border-radius: 50%;
+      color: $primary-orange;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .detail-content {
+      flex: 1;
+
+      .detail-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 0.25rem;
+      }
+
+      .detail-value {
+        font-size: 1rem;
+        color: $text-secondary;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Pricing Section
+.pricing-section {
+  background: white;
+  padding: 1.5rem;
+
+  @include media-breakpoint-down(md) {
+    padding: 1rem;
+  }
+
+  .pricing-header {
+    display: flex;
+    flex-direction: column; // Pour que tout soit sur des lignes séparées
+    padding-bottom: 1rem;
+    border-bottom: 1px solid $border-color;
+
+    .room-type {
+      font-family: Manrope;
+      font-weight: 600;
+      font-style: Medium;
+      font-size: 17.44px;
+      line-height: 27px;
+      letter-spacing: 0%;
+      vertical-align: middle;
+
+    }
+
+    .average-price-row {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+
+      .price-label {
+        font-family: Manrope;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 15px;
+        line-height: 26.25px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+
+      }
+
+      .price-value {
+        font-family: Inter;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 15px;
+        line-height: 26.25px;
+        letter-spacing: 0%;
+        vertical-align: middle;
+
+      }
+    }
+  }
+
+
+  .rooms-list {
+    margin-bottom: 1.5rem;
+
+    .room-item {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba($border-color, 0.5);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .room-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 0.5rem;
+      }
+
+      .room-details-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .room-nights {
+          font-size: 0.9rem;
+          color: $text-secondary;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+
+          .room-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: $text-primary;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.8rem;
+          }
+        }
+
+        .room-price {
+          font-family: Inter;
+          font-weight: 400;
+          font-style: Regular;
+          font-size: 15px;
+          line-height: 26.25px;
+          letter-spacing: 0%;
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+
+  .fees-section {
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid $border-color;
+
+    .fee-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+
+      .fee-label {
+        font-size: 1rem;
+        color: $text-secondary;
+      }
+
+      .fee-value {
+        font-size: 1rem;
+        font-weight: 500;
+        color: $text-primary;
+      }
+    }
+  }
+
+
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hotel-card,
+.booking-details-card,
+.pricing-section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+// Responsive adjustments
+@include media-breakpoint-down(sm) {
+  .hotel-booking-container {
+    padding: 0.5rem 0;
+  }
+
+  .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hotel-header {
+    .header-icon {
+      width: 2rem;
+      height: 2rem;
+      font-size: 1rem;
+    }
+  }
+
+  .hotel-info {
+    .hotel-name {
+      font-size: 1.25rem;
+    }
+
+    .hotel-address {
+      font-size: 0.9rem;
+    }
+  }
+
+  .pricing-section {
+    .room-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+
+      .room-price {
+        align-self: flex-end;
+      }
+    }
+  }
+}
+
+// Accessibilité
+@media (prefers-reduced-motion: reduce) {
+  .hotel-image {
+    transition: none;
+  }
+
+  .hotel-card,
+  .booking-details-card,
+  .pricing-section {
+    animation: none;
+  }
+}

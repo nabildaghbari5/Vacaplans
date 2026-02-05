@@ -1,0 +1,66 @@
+<div class="tours-grid">
+      <div class="tour-card" *ngFor="let tour of tours; let i = index">
+        <div class="tour-image-container">
+          <img [src]="tour.image" [alt]="tour.imageAlt" class="tour-image">
+          
+          <div class="badge" [class.sale]="tour.badgeType === 'sale'">
+            {{ tour.badge }}
+          </div>
+          <button class="favorite-button" [class.active]="tour.isFavorite" (click)="toggleFavorite(i)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="heart-icon">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </button>
+          <!-- Modifier la structure du rating-badge pour correspondre exactement à l'image -->
+          <div class="rating-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="star-icon">
+              <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+            </svg>
+            <span>{{ tour.rating }}</span>
+            <span class="reviews">({{ tour.reviews }} reviews)</span>
+          </div>
+        </div>
+        <div class="tour-content">
+          <h3 class="tour-title">{{ tour.title }}</h3>
+
+          <div class="tour-details">
+            <div class="detail-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="detail-icon">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>{{ tour.duration }}</span>
+            </div>
+            
+            <div class="detail-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="detail-icon">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>{{ tour.guests }}</span>
+            </div>
+          </div>
+          
+          <div class="tour-footer">
+            <div class="price-container">
+              <span class="price">${{ tour.price }}</span>
+              <span class="price-unit">/ person</span>
+            </div>
+            
+            <button class="reserve-button">Réservez</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="navigation-controls">
+      <button class="nav-button prev" (click)="prevSlide()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="nav-button next" (click)="nextSlide()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>

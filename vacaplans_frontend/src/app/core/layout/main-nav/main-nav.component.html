@@ -1,0 +1,81 @@
+<!-- Spinner de chargement -->
+<div *ngIf="isLoading" class="loading-spinner">
+  <nav class="main-nav">
+  <div class="spinner"></div>
+  </nav>
+</div>
+
+
+
+<div class="section" *ngIf="!isLoading &&  navMenu">
+  <nav class="main-nav">
+
+    <!-- Logo -->
+    <a href="/" class="logo">
+      <img [src]="'data:image/png;base64,' + navMenu.imageLogo" alt="Vacaplans Logo">
+    </a>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button 
+      class="mobile-menu-toggle" 
+      (click)="toggleMobileMenu()"
+      [class.active]="isMobileMenuOpen"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <div class="nav-links" [class.mobile-open]="isMobileMenuOpen">
+      <!-- Mobile Header (visible only on mobile) -->
+      <div class="mobile-header">
+        <span class="mobile-title">Menu</span>
+      </div>
+      <!-- Navigation Items -->
+      <div class="nav-items">
+        <div class="nav-item" *ngFor="let item of navMenu.navItems">
+          <a 
+            [href]="item.link" 
+            class="nav-link"
+            (click)="onNavLinkClick(item)"
+          >
+            {{ item.label | translate }}
+            <i class="fas fa-chevron-down" *ngIf="item.hasDropdown"></i>
+          </a>
+          <div class="dropdown-menu" *ngIf="item.hasDropdown" [class.open]="item.isDropdownOpen">
+            <a 
+              [href]="dropdown.link" 
+              *ngFor="let dropdown of item.dropdownItems"
+              (click)="closeMobileMenu()"
+            >
+              {{ dropdown.label | translate }}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile CTA Button -->
+      <div class="mobile-cta">
+        <a [href]="navMenu.ctaLink" class="cta-button mobile" (click)="closeMobileMenu()">
+          {{ navMenu.ctaText | translate }}
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Desktop CTA Button -->
+    <a [href]="navMenu.ctaLink" class="cta-button desktop">
+      {{ navMenu.ctaText | translate }}
+      <i class="bi bi-arrow-up-right"></i>
+    </a>
+
+    <!-- Mobile Overlay -->
+    <div 
+      class="mobile-overlay" 
+      [class.active]="isMobileMenuOpen"
+      (click)="closeMobileMenu()"
+    ></div>
+  </nav>
+</div>

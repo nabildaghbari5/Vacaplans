@@ -1,0 +1,88 @@
+.turkey-summer-container {
+  max-width: 900px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #0a0a23;
+  line-height: 1.6;
+
+  .title-header {
+    font-family: Manrope;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 24px;
+    line-height: 33px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+  }
+
+  .title {
+    font-family: Manrope;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 14.41px;
+    line-height: 28.13px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+
+    .highlight {
+      color: #05073C;
+    }
+  }
+
+  p {
+    font-family: Manrope;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14.41px;
+    line-height: 28.13px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    margin: 0; 
+ 
+  }
+
+  strong {
+    font-family: Manrope;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 14.41px;
+    line-height: 28.13px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #05073C;
+  }
+
+  .highlight {
+    font-family: Manrope;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 14.41px;
+    line-height: 28.13px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #05073C;
+  }
+
+  @media (max-width: 768px) {
+    .title {
+      font-size: 1.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+
+    .title {
+      font-size: 1.3rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+}

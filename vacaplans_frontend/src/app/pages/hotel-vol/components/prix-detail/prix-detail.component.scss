@@ -1,0 +1,208 @@
+.price-details-container {
+  max-width: 100%;
+  margin-top: 2rem;
+}
+
+.price-details-card {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  padding: 2rem;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+  }
+}
+
+.price-title {
+  font-family: Manrope;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 30px;
+  letter-spacing: 0%;
+  color: #1f2937;
+
+
+  @media (max-width: 768px) {
+    font-size: 1.75rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.5rem;
+  }
+}
+
+.price-items {
+  margin-bottom: 2rem;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .price-label {
+    font-family: Manrope;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 15px;
+    line-height: 26.25px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+
+    @media (max-width: 480px) {
+      font-size: 1rem;
+    }
+  }
+
+  .price-amount {
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 15px;
+    line-height: 26.25px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+
+    @media (max-width: 480px) {
+      font-size: 1rem;
+    }
+  }
+
+  &.discount {
+    .price-amount {
+      color: #059669;
+    }
+  }
+}
+
+.price-separator {
+  height: 1px;
+  background-color: #e5e7eb;
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.price-final {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  .final-label {
+    font-family: Manrope;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 16.88px;
+    line-height: 33.75px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+
+    @media (max-width: 768px) {
+      font-size: 1.375rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .final-amount {
+    font-family: Manrope;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 17.72px;
+    line-height: 33.75px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.375rem;
+    }
+  }
+}
+
+.payment-button {
+  width: 100%;
+  background-color: #f97316;
+  color: white;
+  border: none;
+  border-radius: 1rem;
+  padding: 1rem 2rem;
+
+  font-family: Manrope;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 14.41px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  @media (max-width: 480px) {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background-color: #ea580c;
+  }
+
+  &:active {
+    background-color: #c2410c;
+  }
+}
+
+// Responsive pour très petits écrans
+@media (max-width: 320px) {
+  .price-details-container {
+    padding: 0.5rem;
+  }
+
+  .price-details-card {
+    padding: 0.75rem;
+  }
+
+  .price-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+
+    .price-amount {
+      align-self: flex-end;
+    }
+  }
+
+  .price-final {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    .final-amount {
+      align-self: flex-end;
+    }
+  }
+}

@@ -1,0 +1,208 @@
+// Variables personnalisées
+$pagination-active-bg: #f97316;
+$pagination-active-color: #ffffff;
+$pagination-inactive-color: #374151;
+$pagination-nav-bg: #f8f9fa;
+$pagination-nav-border: #e9ecef;
+$pagination-hover-bg: #f1f3f4;
+
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.pagination-list {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pagination-item {
+  display: flex;
+  align-items: center;
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  
+  &:focus {
+    outline: 2px solid $pagination-active-bg;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// Bouton de page active (style orange circulaire)
+.pagination-btn-active {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: $pagination-active-bg;
+  color: $pagination-active-color;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(249, 115, 22, 0.2);
+
+  &:hover:not(:disabled) {
+    background-color: darken($pagination-active-bg, 10%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(249, 115, 22, 0.3);
+  }
+}
+
+// Bouton de page inactive
+.pagination-btn-inactive {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: transparent;
+  color: $pagination-inactive-color;
+  font-size: 1.1rem;
+  font-weight: 500;
+
+  &:hover:not(:disabled) {
+    background-color: $pagination-hover-bg;
+    color: $pagination-active-bg;
+    transform: translateY(-1px);
+  }
+}
+
+// Boutons de navigation (précédent/suivant)
+.pagination-btn-nav {
+  width: 3rem;
+  height: 2rem;
+  border-radius: 1rem;
+  background-color: $pagination-nav-bg;
+  border: 1px solid $pagination-nav-border;
+  color: $pagination-inactive-color;
+  font-size: 1rem;
+
+  &:hover:not(:disabled) {
+    background-color: $pagination-hover-bg;
+    border-color: darken($pagination-nav-border, 10%);
+    color: $pagination-active-bg;
+  }
+
+  &:disabled {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+    color: #6c757d;
+  }
+}
+
+// Style spécial pour le bouton suivant (comme dans la maquette)
+.pagination-btn-next {
+  background-color: white;
+  border: 2px solid $pagination-nav-border;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background-color: $pagination-active-bg;
+    border-color: $pagination-active-bg;
+    color: white;
+  }
+}
+
+// Ellipsis
+.pagination-ellipsis {
+  color: $pagination-inactive-color;
+  font-weight: 500;
+  padding: 0 0.5rem;
+  user-select: none;
+}
+
+// Animations
+@keyframes pageChange {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.pagination-btn-active {
+  animation: pageChange 0.2s ease-out;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .pagination-wrapper {
+    margin: 1.5rem 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .pagination-list {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pagination-btn-active,
+  .pagination-btn-inactive {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .pagination-btn-nav {
+    width: 2.5rem;
+    height: 1.75rem;
+    font-size: 0.9rem;
+  }
+
+  .pagination-ellipsis {
+    font-size: 0.9rem;
+  }
+}
+
+// Accessibilité
+@media (prefers-reduced-motion: reduce) {
+  .pagination-btn {
+    transition: none;
+  }
+  
+  .pagination-btn-active {
+    animation: none;
+  }
+}
+
+// Mode sombre (optionnel)
+@media (prefers-color-scheme: dark) {
+  .pagination-btn-inactive {
+    color: #e5e7eb;
+  }
+  
+  .pagination-btn-nav {
+    background-color: rgb(255, 255, 255);
+    border-color: #a5a4a4;
+     width: 3.5rem;
+    height: 2.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .pagination-ellipsis {
+    color: #9ca3af;
+  }
+}

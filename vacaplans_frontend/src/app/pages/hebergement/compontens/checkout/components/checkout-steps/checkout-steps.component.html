@@ -1,0 +1,90 @@
+<div class="checkout-steps">
+  <!-- Étape 1 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-icon">
+        <i class="bi bi-building"></i>
+      </div>
+      <h2>Étape 1 - Informations sur l'hébergement</h2>
+    </div>
+
+    <div class="points-forts">
+      <div class="feature">
+        <i class="bi bi-arrows-fullscreen"></i>
+        <span>12m²</span>
+      </div>
+      <div class="feature">
+        <i class="bi bi-people"></i>
+        <span>3 personnes</span>
+      </div>
+      <div class="feature">
+        <i class="bi bi-wifi"></i>
+        <span>Wi-fi gratuit</span>
+      </div>
+    </div>
+
+    <div class="room-section">
+      <div class="room-info">
+        <h3>Chambre Double - 1 adulte, 0 enfant</h3>
+        <div class="form-group">
+          <label>Prénom*</label>
+          <input type="text" placeholder="Entrez votre prénom">
+        </div>
+        <div class="form-group">
+          <label>Nom*</label>
+          <input type="text" placeholder="Entrez votre nom">
+        </div>
+      </div>
+
+      <div class="room-info">
+        <h3>Chambre Supérieure - 1 adulte, 0 enfant</h3>
+        <div class="form-group">
+          <label>Prénom*</label>
+          <input type="text" placeholder="Entrez votre prénom">
+        </div>
+        <div class="form-group">
+          <label>Nom*</label>
+          <input type="text" placeholder="Entrez votre nom">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Étape 2 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-icon">
+        <i class="bi bi-person"></i>
+      </div>
+      <h2>Étape 2 - Vos coordonnées</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Adresse e-mail*</label>
+      <input type="email" placeholder="Entrez votre adresse e-mail">
+    </div>
+
+    <div class="form-group">
+      <label>Numéro de mobile*</label>
+      <input type="tel" placeholder="Entrez votre numéro de mobile">
+    </div>
+
+    <div class="form-check">
+      <input type="checkbox" id="newsletter">
+      <label for="newsletter">Veuillez décocher cette case si vous ne souhaitez pas recevoir des offres et des actualités concernant les offres de voyages, les offres spéciales et d'autres informations.</label>
+    </div>
+  </div>
+
+  <!-- Étape 3 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-icon">
+        <i class="bi bi-credit-card"></i>
+      </div>
+      <h2>Étape 3 - Détails de paiement</h2>
+    </div>
+
+     <app-payment-method [(selectedPaymentMethod)]="selectedPaymentMethod"></app-payment-method>
+
+  </div>
+</div>

@@ -1,0 +1,286 @@
+<div class="hotel-details-container">
+  <div class="hotel-card" [class.selected]="showDetails">
+    <!-- Section image avec navigation -->
+    <div class="hotel-image-section">
+      <div class="discount-badge" *ngIf="hotel.badge">{{ hotel.badge }}</div>
+
+      <button class="favorite-button" [ngClass]="{'active': isFavorite}" (click)="toggleFavorite()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" [ngClass]="{'filled': isFavorite}">
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+      </button>
+
+      <img src="assets/images/img1.jpeg" [alt]="hotel.name" class="hotel-image">
+
+      <button class="nav-button prev" (click)="prevImage()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <button class="nav-button next" (click)="nextImage()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="pagination-dots">
+        <span *ngFor="let image of hotel.images; let i = index" class="dot"
+          [ngClass]="{'active': i === currentImageIndex}" (click)="setCurrentImage(i)">
+        </span>
+      </div>
+    </div>
+
+    <!-- Section détails de l'hôtel -->
+    <div class="hotel-details-section">
+      <div class="hotel-info">
+        <!-- En-tête avec nom et prix -->
+        <div class="header-section">
+          <div class="hotel-name-rating">
+            <h2>{{ hotel.name || 'Kanazawa Grand Inn Hotel' }}</h2>
+
+            <div class="rating-section">
+              <div class="star-rating">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b"
+                  stroke-width="1">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span class="rating-value">4.8</span>
+              </div>
+              <span class="review-count">(1257)</span>
+              <div class="location-badge">
+                <span class="dot-separator">•</span>
+                <span>{{ hotel.address || 'Excellent Location' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="price-section">
+            <div class="price">{{ hotel.price || '280' }} €</div>
+            <div class="price-details">
+              <div class="price-per-night">Prix par nuit</div>
+              <div class="total-price">{{ hotel.totalPrice || '423' }} € au total</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Détails du séjour -->
+        <div class="stay-details">
+          <div class="stay-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span class="span">{{ hotel.duration || '3 days 3 nights' }}</span>
+          </div>
+          <div class="stay-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span class="span">{{ hotel.check_in || '16 Jun 2024' }}</span>
+          </div>
+          <div class="stay-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span class="span">{{ hotel.check_out || '19 Jun 2024' }}</span>
+          </div>
+        </div>
+
+        <!-- Description de l'hôtel -->
+        <div class="hotel-description">
+          <p class="description-title">Un Grand Hôtel en plein cœur de Paris</p>
+          <p class="description-text">Avec vue sur le Musée du Louvre, près de la Comédie Française et de l'Opéra, le
+            Normandy Hôtel a le wifi gratuit</p>
+        </div>
+
+        <!-- Commodités -->
+        <div class="amenities">
+          <div class="amenity-item">
+            <i class="bi bi-star-fill me-2"></i>
+            <span class="span">3-Star Hotel</span>
+          </div>
+          <div class="amenity-item">
+            <i class="bi bi-wifi me-2"></i>
+            <span class="span">Free Wifi</span>
+          </div>
+          <div class="amenity-item">
+            <i class="bi bi-car-front-fill me-2"></i>
+            <span class="span">Parking</span>
+          </div>
+          <div class="amenity-item">
+            <i class="bi bi-cup-straw me-2"></i>
+            <span class="span">Bar</span>
+          </div>
+          <div class="amenity-item">
+            <i class="bi bi-egg-fried me-2"></i>
+            <span class="span">Food</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bouton d'action -->
+      <div class="action-button-container">
+        <button class="action-button" (click)="toggleHotelDetails()">
+          {{ showDetails ? 'Masquer les détails' : 'Chambres & Tarifs' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+<!-- Fenêtre de détails qui s'ouvre en dessous -->
+<div class="hotel-details-window" [class.open]="showDetails" *ngIf="showDetails">
+  <div class="details-content">
+    <!-- Tableau des chambres -->
+    <table class="rooms-table">
+      <thead>
+        <tr class="table-header">
+          <th class="col-room">Type de chambre</th>
+          <th class="col-availability">Disponibilité</th>
+          <th class="col-pension">Type de pension</th>
+          <th class="col-total">Total 3 nuits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="room-row" *ngFor="let room of roomTypes">
+          <!-- Type de chambre -->
+          <td class="col-room">
+            <div class="room-selection">
+              <input type="radio" [id]="room.id" name="roomType" [value]="room.id" [(ngModel)]="selectedRoom">
+              <label [for]="room.id" class="room-label">
+                <div class="room-content">
+                  <div class="room-name">{{ room.name }}</div>
+                  
+                  <div class="room-badges" *ngIf="room.nonRefundable || room.hasInfo">
+                    <span class="non-refundable-badge" *ngIf="room.nonRefundable">Non Remboursable</span>
+                    <div class="info-icon-container" *ngIf="room.hasInfo">
+                      <i class="bi bi-info-circle info-icon"></i>
+                      <div class="tooltip" *ngIf="room.note">{{ room.note }}</div>
+                    </div>
+                  </div>
+                  
+                  <div class="room-cancellation" *ngIf="room.cancellation">
+                    {{ room.cancellation }}
+                  </div>
+                </div>
+              </label>
+            </div>
+          </td>
+          
+          <!-- Disponibilité -->
+          <td class="col-availability">
+            <div class="availability-content">
+              <div class="availability-header">
+                <span class="availability-badge" [ngClass]="room.availabilityClass">
+                  {{ room.availability }}
+                </span>
+                <i class="bi bi-calendar3 calendar-icon" *ngIf="room.availabilityInfo" (click)="openCalanderModal(calanderModal)"></i>
+              </div>
+              <div class="availability-details" *ngIf="room.availabilityInfo">
+                {{ room.availabilityInfo }}
+              </div>
+            </div>
+          </td>
+          
+          <!-- Type de pension -->
+          <td class="col-pension">
+            <select class="pension-select">
+              <option [value]="room.pensionType">{{ room.pensionType }}</option>
+            </select>
+          </td>
+          
+          <!-- Total -->
+          <td class="col-total">
+            <span class="room-price">{{ room.price }} €</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Footer avec total et boutons -->
+    <div class="details-footer">
+      <div class="total-section">
+        <span class="total-label">Montant total du séjour:</span>
+        <span class="total-amount">3130.00 €</span>
+      </div>
+      <div class="action-buttons">
+        <button class="btn-reserve" (click)="onChekout(hotel.id)">Réserver</button>
+        <button class="btn-details" (click)="afficherDetails(hotel.id)">Voir détails</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #calanderModal let-modal>
+  <div class="calendar-modal">
+    <div class="modal-body">
+      <div class="calendar-container">
+        <!-- Navigation du calendrier -->
+        <div class="calendar-header">
+          <button class="nav-btn prev" (click)="previousMonth()">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <h3 class="month-year">{{ currentMonthName }} {{ currentYear }}</h3>
+          <button class="nav-btn next" (click)="nextMonth()">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Jours de la semaine -->
+        <div class="weekdays">
+          <div class="weekday" *ngFor="let day of weekDays">{{ day }}</div>
+        </div>
+
+        <!-- Grille du calendrier -->
+        <div class="calendar-grid">
+          <div 
+            class="calendar-day" 
+            *ngFor="let day of calendarDays"
+            [class.other-month]="!day.isCurrentMonth"
+            [class.selected]="day.isSelected"
+            [class.range-start]="day.isRangeStart"
+            [class.range-end]="day.isRangeEnd"
+            [class.in-range]="day.isInRange"
+            [class.unavailable]="day.isUnavailable"
+            [class.today]="day.isToday"
+            (click)="selectDate(day)">
+            <span class="day-number">{{ day.date }}</span>
+            <span class="day-price" *ngIf="day.price && day.isCurrentMonth">{{ day.price }}€</span>
+          </div>
+        </div>
+
+        <!-- Légende -->
+        <div class="calendar-legend">
+          <div class="legend-item">
+            <div class="legend-color available"></div>
+            <span>Disponible</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color selected"></div>
+            <span>Sélectionné</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color unavailable"></div>
+            <span>Non disponible</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeCalendarModal()">Annuler</button>
+      <button class="btn-confirm" (click)="confirmDates()">Confirmer</button>
+    </div>
+  </div>
+</ng-template>

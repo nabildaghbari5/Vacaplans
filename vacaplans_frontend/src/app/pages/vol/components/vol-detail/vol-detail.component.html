@@ -1,0 +1,13 @@
+<div class="vol-detail">
+  <app-booking-steps
+    [steps]="steps"
+    [isVol]="true"
+    (stepChange)="onStepChange($event)">
+  </app-booking-steps>
+
+  <div [ngSwitch]="currentStep">
+    <app-passenger-info *ngSwitchCase="2"></app-passenger-info>
+    <app-seat-selection *ngSwitchCase="3"></app-seat-selection>
+    <app-payment *ngSwitchCase="4"></app-payment>
+  </div>
+</div>

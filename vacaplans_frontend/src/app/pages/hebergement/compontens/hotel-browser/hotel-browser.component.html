@@ -1,0 +1,38 @@
+  <div class="hotel-listing-container">
+    <div class="sidebar">
+      <app-filter-bar (filtersChanged)="handleFiltersChanged($event)"></app-filter-bar>
+    </div>
+    <div class="main-content">
+      <div class="listing-header">
+        <div class="total-results">
+          Plus de {{ totalHotels }} hébergements
+        </div>
+        <div class="view-toggle">
+          <button 
+            class="view-button" 
+            [ngClass]="{'active': viewMode === 'list'}" 
+            (click)="toggleViewMode('list')"
+          >
+            <i class="bi bi-list-ul"></i>
+          </button>
+          <button 
+            class="view-button" 
+            [ngClass]="{'active': viewMode === 'grid'}" 
+            (click)="toggleViewMode('grid')"
+          >
+            <i class="bi bi-grid"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="hotel-list" [ngClass]="{'grid-view': viewMode === 'grid'}">
+        <app-hotel-card 
+          *ngFor="let hotel of hotels" 
+          [hotel]="hotel"
+          (voirDetail)="afficherDetails($event)" 
+          (onCheckout)="onCheckout($event)"
+        ></app-hotel-card> 
+      </div>  
+    </div>
+  </div>
+   <div>

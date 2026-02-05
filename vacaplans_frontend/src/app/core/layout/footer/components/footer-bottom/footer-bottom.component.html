@@ -1,0 +1,40 @@
+<div class="footer-bottom">
+  <ng-container *ngIf="!isLoading; else loadingSkeleton">
+    <div class="section">
+      <div class="row align-items-center">
+        
+        <!-- Texte de reconnaissance à gauche -->
+        <div class="col-md-6">
+          <p class="acknowledgement">{{ footerBottom.acknowledgementText }}</p>
+        </div>
+
+        <!-- Logo et informations légales à droite -->
+        <div class="col-md-6 text-md-end">
+          <div class="logo-copyright-container">
+            <img 
+              src="assets/images/vacaplanslogo.png"  
+              class="footer-logo"
+            />
+            <div class="copyright-legal">
+              <p class="copyright">
+                © {{ currentYear }} VACAPLANS • site réalisé par BeWise
+              </p>
+              <div class="legal-links">
+                <ng-container 
+                  *ngFor="let link of footerBottom?.legalLinks;  let last = last">  
+                  <a [href]="link.url">{{ link.text }}</a>
+                  <span class="separator" *ngIf="!last">•</span>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Skeleton -->
+  <ng-template #loadingSkeleton>
+    <app-footer-bottom-skeleton></app-footer-bottom-skeleton>
+  </ng-template>
+</div>

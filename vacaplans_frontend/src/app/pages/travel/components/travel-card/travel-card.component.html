@@ -1,0 +1,108 @@
+<div class="row">
+
+  <!-- Skeleton loader for product cards -->
+  <div *ngIf="travels.length ==0">
+    <app-travel-skeleton *ngIf="isLoading" [count]="6">
+    </app-travel-skeleton>
+  </div>
+
+
+
+  <div class="col-md-6 col-lg-4 mb-3" *ngFor="let travel of travels">
+    <div class="card travel-card shadow-lg">
+      <!-- Image de couverture -->
+      <div class="position-relative">
+        <img *ngIf="travel.pictureCoverUrl" [src]="travel.pictureCoverUrl" alt="Cover" class="card-img-top travel-image"
+          alt="Istanbul - Bateaux colorés sur le Bosphore">
+
+        <!-- Bouton favoris -->
+        <button type="button" class="btn btn-light favorite-btn position-absolute" (click)="onFavoriteClick(travel.id)">
+          <i class="bi" [ngClass]="travel.favorite ? 'bi-heart-fill text-danger' : 'bi-heart'">
+          </i>
+        </button>
+      </div>
+
+      <div class="card-body p-4 travel-info">
+        <!-- En-tête avec titre et prix -->
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <h2 class="card-title destination-title">{{ travel.destination }}</h2>
+          <div class="text-end">
+            <small class="text-muted d-block">A partir de</small>
+            <span class="price">{{ travel.price }}</span>
+          </div>
+        </div>
+
+        <!-- Informations de base -->
+        <div class="d-flex  align-items-center mb-4 gap-3 text-muted">
+          <div class="d-flex align-items-center text-muted">
+            <i class="bi bi-geo-alt me-2"></i>
+            <small>{{ travel.location }}</small>
+          </div>
+          <div class="d-flex align-items-center text-muted">
+            <i class="bi bi-clock me-2"></i>
+            <small>{{ travel.duration }}</small>
+          </div>
+        </div>
+
+        <!-- Options de dates -->
+        <div class="travel-dates mb-4 ">
+          <div class="d-flex justify-content-between align-items-center mb-0 gap-0 text-muted"
+            *ngFor="let option of travel.travelOptions">
+            <div class="d-flex align-items-center">
+              <i class="me-2 text-muted"><svg width="9" height="8" viewBox="0 0 9 8" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M0.903177 5.06235C0.902939 5.06252 0.902676 5.06263 0.902413 5.06283C0.806278 5.12088 0.764525 5.255 0.806565 5.37107C0.848724 5.48753 0.960902 5.54663 1.06408 5.50675L3.97297 4.38235L3.42905 5.41428C3.38954 5.48925 3.3979 5.58563 3.44949 5.64995C3.50107 5.71424 3.58324 5.73071 3.65042 5.69014L4.22084 5.34578C4.23721 5.3359 4.25209 5.32295 4.26486 5.30742L5.95469 3.25667L8.04016 1.99245C8.82998 1.4978 8.73848 1.11755 8.69164 1.01283C8.65533 0.931618 8.57414 0.822731 8.39373 0.765153C8.21075 0.706743 7.96352 0.711402 7.63809 0.779409C7.52945 0.802096 7.46948 0.800182 7.40598 0.798157C7.18274 0.791057 7.03132 0.808447 6.27947 1.26233L2.16736 3.74503L0.57266 2.78351C0.512525 2.74726 0.440978 2.74729 0.380843 2.78362L0.112132 2.94587C0.056819 2.97926 0.0173097 3.0397 0.00446616 3.11056C-0.00837734 3.18145 0.00680569 3.25528 0.0458137 3.31172L1.15265 4.91339L0.903177 5.06235Z"
+                    fill="#8E8E8E" stroke="#8E8E8E" stroke-width="0.00220998" />
+                  <path
+                    d="M8.47603 7.00781H0.69106C0.472147 7.00781 0.294678 7.21405 0.294678 7.46832C0.294678 7.7226 0.472147 7.92884 0.69106 7.92884H8.47603C8.69495 7.92884 8.87241 7.72265 8.87241 7.46832C8.87239 7.21397 8.69495 7.00781 8.47603 7.00781Z"
+                    fill="#8E8E8E" stroke="#8E8E8E" stroke-width="0.00220998" />
+                </svg>
+              </i>
+              <small class="text-muted me-1">Départ :</small>
+              <small class="text-orange fw-medium">{{ option.departure }}</small>
+            </div>
+            <div class="d-flex align-items-center">
+              <i class=" me-2 text-muted airplane-return"><svg width="9" height="8" viewBox="0 0 9 8" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M7.96938 5.06235C7.96962 5.06252 7.96988 5.06263 7.97015 5.06283C8.06628 5.12088 8.10803 5.255 8.06599 5.37107C8.02383 5.48753 7.91166 5.54663 7.80848 5.50675L4.89959 4.38235L5.44351 5.41428C5.48302 5.48925 5.47466 5.58563 5.42307 5.64995C5.37148 5.71424 5.28931 5.73071 5.22214 5.69014L4.65172 5.34578C4.63535 5.3359 4.62047 5.32295 4.6077 5.30742L2.91787 3.25667L0.832402 1.99245C0.0425749 1.4978 0.134079 1.11755 0.180917 1.01283C0.217227 0.931618 0.298418 0.822731 0.478825 0.765153C0.661808 0.706743 0.909034 0.711402 1.23447 0.779409C1.34311 0.802096 1.40308 0.800182 1.46658 0.798157C1.68981 0.791057 1.84124 0.808447 2.59308 1.26233L6.7052 3.74503L8.2999 2.78351C8.36003 2.74726 8.43158 2.74729 8.49172 2.78362L8.76043 2.94587C8.81574 2.97926 8.85525 3.0397 8.86809 3.11056C8.88094 3.18145 8.86575 3.25528 8.82674 3.31172L7.71991 4.91339L7.96938 5.06235Z"
+                    fill="#8E8E8E" stroke="#8E8E8E" stroke-width="0.00220998" />
+                  <path
+                    d="M0.396525 7.00781H8.1815C8.40041 7.00781 8.57788 7.21405 8.57788 7.46832C8.57788 7.7226 8.40041 7.92884 8.1815 7.92884H0.396525C0.177613 7.92884 0.000144005 7.72265 0.000144005 7.46832C0.000167847 7.21397 0.177613 7.00781 0.396525 7.00781Z"
+                    fill="#8E8E8E" stroke="#8E8E8E" stroke-width="0.00220998" />
+                </svg>
+              </i>
+              <small class="text-muted me-1">Retour le :</small>
+              <small class="text-orange fw-medium">{{ option.returnDate }}</small>
+            </div>
+          </div>
+
+        </div>
+        <div class="d-flex justify-content-center align-items-center mb-0 travel-depart">
+          <h6 class="depart-text">Voir d'autres départs </h6>
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.7635 17.7642V7.86471M17.7635 7.86471H7.86405M17.7635 7.86471L7.86405 17.7642" stroke="black"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <!-- Séparateur -->
+        <hr class="my-3">
+
+        <div class="reservation-line">
+          <p class="text-muted small mb-0">
+            Vols + Hôtels + Transferts + Excursions
+          </p>
+
+          <button type="button" class="btn btn-orange fw-medium" (click)="onReserveClick(travel.id)">
+            Réservez
+          </button>
+        </div>
+
+        <!-- Services inclus -->
+
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,239 @@
+<!--
+<div class="section">
+    <div class="top-nav-wrapper">
+        <div class="top-nav">
+            <div class="contact-info">
+                <a class="contact-link phone">
+                    <i class="fas fa-phone"></i>
+                    +21623609464
+                </a>
+                <a href="mailto:support@vacaplans.com" class="contact-link email">
+                    <i class="fas fa-envelope"></i>
+                    support@vacaplans.com
+                </a>
+            </div>
+            <div class="user-actions">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-ticket-alt"></i>
+                    {{ 'top-nav.Ticket' | translate }}
+                </a>
+                <a class="nav-link" (click)="login()">
+                    <i class="fas fa-user"></i>
+                   {{ 'top-nav.Login' | translate }}  
+                </a>
+
+               <div class="nav-item dropdown" ngbDropdown>
+                    <button ngbDropdownToggle type="button"
+                        class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle">
+                        <img *ngIf="flagvalue == undefined" id="header-lang-img" [src]="valueset" alt="Header Language"
+                            height="20" class="rounded">
+                        <img *ngIf="flagvalue != undefined" id="header-lang-img" [src]="flagvalue" alt="Header Language"
+                            height="20" class="rounded">
+                    </button>
+                    <ul ngbDropdownMenu class="dropdown-menu dropdown-menu-end">
+                        <ng-container *ngFor="let item of listLang; let i = index">
+                            <li ngbDropdownItem>
+                                <a href="javascript:void(0);" class="dropdown-item notify-item language py-2"
+                                    (click)="setLanguage(item.text, item.lang, item.flag)">
+                                    <img [src]="item.flag" alt="user-image" class="me-2 rounded" height="18">
+                                    <span class="align-middle">{{item.text}}</span>
+                                </a>
+                            </li>
+                        </ng-container>
+                    </ul>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div>
+-->
+
+<header class="header">
+  <div class="header-container">
+    <div class="header-left">
+      <div class="logo">
+        <svg width="266" height="50" viewBox="0 0 266 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M20.0518 1.09852C19.8712 1.53544 19.2842 1.91774 18.6972 1.91774C17.2072 1.91774 17.1169 2.84619 17.2523 13.6598C17.4329 25.8389 18.2457 25.9481 18.4263 13.8237C18.4715 8.90839 18.6521 4.59385 18.7424 4.15693C18.923 3.55617 19.2391 3.6654 20.0518 4.59385C21.0452 5.68613 21.4968 5.79536 26.1927 5.68613C30.6178 5.57691 31.3854 5.41306 32.1079 4.48462C33.2819 2.9008 33.3722 3.55617 33.5076 13.6052C33.5979 20.0497 33.7786 22.3435 34.2301 22.562C34.6816 22.7258 34.7719 20.5959 34.6816 12.4583C34.5462 2.19081 34.5462 2.19081 33.5076 2.02697C32.9206 1.91774 32.3336 1.48082 32.1982 1.04391C31.837 -0.102995 20.4131 -0.102995 20.0518 1.09852ZM30.7081 2.73696C30.7081 3.61079 30.4372 3.6654 25.0639 3.55617C21.2258 3.50156 20.9549 3.39233 21.4516 2.5185C21.6322 2.1362 23.5287 1.91774 26.2379 1.91774C29.8953 1.91774 30.7081 2.08158 30.7081 2.73696Z"
+            fill="#EB662B" />
+          <path
+            d="M3.66118 46.21C-0.718728 50.0331 -1.26057 58.1706 2.53234 62.7036C4.5191 65.1066 6.28009 65.9805 9.03446 65.9805C12.5113 65.9805 15.4914 63.7959 17.117 59.9729C18.02 57.7883 16.846 58.116 15.3108 60.4098C13.5498 63.0859 11.6534 64.1782 8.67323 64.1782C4.69971 64.1782 1.80988 60.7921 1.44865 55.7676C1.22288 52.1084 2.44203 49.05 5.06094 46.9746C6.00917 46.21 6.68647 45.3362 6.55101 45.0631C6.14463 44.2439 5.69309 44.4078 3.66118 46.21Z"
+            fill="#EB662B" />
+          <path
+            d="M5.19645 50.4154C3.70638 51.6715 3.34515 52.3269 3.25484 53.9107C3.07423 56.6961 4.11276 58.826 6.59621 60.8467C7.77021 61.7752 8.8539 62.5398 9.03451 62.5398C9.80212 62.5398 13.5499 59.0445 13.7756 58.116C14.2723 56.2045 13.6402 56.3137 11.7437 58.3891C10.7503 59.4814 9.62151 60.3552 9.21512 60.3552C8.04113 60.3552 6.05437 58.6622 5.2416 57.0784C4.02245 54.5661 4.29338 53.0369 6.23498 51.5623C7.81536 50.3062 8.22174 49.3777 7.36382 49.05C7.18321 48.9954 6.18983 49.5962 5.19645 50.4154Z"
+            fill="#EB662B" />
+          <path
+            d="M9.07969 54.9483C8.13146 55.9314 7.90569 55.9314 7.22839 55.1668C6.28016 54.1291 5.87378 54.1291 5.87378 55.0576C5.87378 56.0406 7.3187 57.6245 8.22177 57.6245C8.98938 57.6245 10.8407 55.3853 10.8407 54.4568C10.8407 53.5284 10.344 53.6922 9.07969 54.9483Z"
+            fill="#EB662B" />
+          <path
+            d="M42.7642 59.6452C42.5836 59.8091 42.4481 62.9221 42.4481 66.472C42.4481 74.828 42.1772 75.2103 37.12 74.9919L33.6432 74.828L33.4174 68.1105C33.1465 59.5906 33.3271 59.8091 26.1477 59.8091C18.7876 59.8091 18.7876 59.8091 18.607 68.4928L18.4264 75.1011H15.1753C11.1115 75.1011 10.1181 74.3365 9.66656 70.9504C9.30534 67.7828 8.31195 68.0559 8.44742 71.3327C8.53772 73.2442 8.80865 74.0634 9.93749 75.2103C10.7051 76.0842 11.6985 76.7395 12.1952 76.7395C12.7822 76.7395 13.0982 77.1218 13.0982 77.7772C13.0982 79.1972 14.8141 81.6548 15.8075 81.6548C16.9815 81.6548 18.5167 79.5795 18.5167 77.9957V76.7395L26.0573 76.8488L33.598 77.0126L33.9592 78.8149C34.7268 82.4194 38.5649 82.201 38.9261 78.5418C39.0164 77.3949 39.3777 76.958 40.5065 76.6303C43.306 75.7565 43.8027 74.1727 43.8027 66.3082C43.8027 59.8637 43.6221 58.6076 42.7642 59.6452ZM31.5209 62.1029C31.8822 62.5398 32.0628 64.8336 32.0628 68.9297V75.1011H26.238C21.0453 75.1011 20.368 74.9919 20.1422 74.1181C20.0068 73.6265 19.9616 70.7866 20.0068 67.8374C20.0971 63.7959 20.2777 62.376 20.7744 61.9937C21.7677 61.229 30.8436 61.2837 31.5209 62.1029ZM16.7105 77.5588C17.1621 78.2141 17.1621 78.5418 16.7105 79.1426C16.0784 80.1256 14.9044 79.6887 14.9044 78.4326C14.9044 76.6849 15.8075 76.248 16.7105 77.5588ZM37.2555 78.4326C37.2555 79.9618 36.2169 80.1803 35.4945 78.7603C35.1332 77.9957 35.1332 77.668 35.6751 77.2857C36.6685 76.5211 37.2555 76.958 37.2555 78.4326Z"
+            fill="#EB662B" />
+          <path
+            d="M32.525 55.948L26.145 35.068H30.205L35.425 52.236L40.732 35.068H44.792L38.412 55.948H32.525ZM51.8972 55.948L58.2772 35.068H64.1642L70.5442 55.948H66.4842L60.8002 37.533H61.5542L55.9572 55.948H51.8972ZM55.7252 51.598V47.915H66.7452V51.598H55.7252ZM89.9477 56.383C87.8597 56.383 86.0569 55.9287 84.5392 55.02C83.0312 54.1113 81.8664 52.8402 81.0447 51.2065C80.2327 49.5728 79.8267 47.6733 79.8267 45.508C79.8267 43.3427 80.2327 41.4432 81.0447 39.8095C81.8664 38.1758 83.0312 36.9047 84.5392 35.996C86.0569 35.0873 87.8597 34.633 89.9477 34.633C92.3451 34.633 94.3557 35.2275 95.9797 36.4165C97.6134 37.6055 98.7637 39.215 99.4307 41.245L95.4577 42.347C95.0711 41.0807 94.4186 40.0995 93.5002 39.4035C92.5819 38.6978 91.3977 38.345 89.9477 38.345C88.6234 38.345 87.5166 38.6398 86.6272 39.2295C85.7476 39.8192 85.0854 40.6505 84.6407 41.7235C84.1961 42.7965 83.9737 44.058 83.9737 45.508C83.9737 46.958 84.1961 48.2195 84.6407 49.2925C85.0854 50.3655 85.7476 51.1968 86.6272 51.7865C87.5166 52.3762 88.6234 52.671 89.9477 52.671C91.3977 52.671 92.5819 52.3182 93.5002 51.6125C94.4186 50.9068 95.0711 49.9257 95.4577 48.669L99.4307 49.771C98.7637 51.801 97.6134 53.4105 95.9797 54.5995C94.3557 55.7885 92.3451 56.383 89.9477 56.383ZM109.017 55.948L115.397 35.068H121.284L127.664 55.948H123.604L117.92 37.533H118.674L113.077 55.948H109.017ZM112.845 51.598V47.915H123.865V51.598H112.845ZM138.673 55.948V35.068H147.489C147.692 35.068 147.963 35.0777 148.301 35.097C148.649 35.1067 148.958 35.1357 149.229 35.184C150.476 35.3773 151.496 35.7882 152.288 36.4165C153.091 37.0448 153.68 37.8375 154.057 38.7945C154.434 39.7418 154.623 40.8003 154.623 41.97C154.623 43.1397 154.43 44.203 154.043 45.16C153.666 46.1073 153.076 46.8952 152.274 47.5235C151.481 48.1518 150.466 48.5627 149.229 48.756C148.958 48.7947 148.649 48.8237 148.301 48.843C147.953 48.8623 147.682 48.872 147.489 48.872H142.617V55.948H138.673ZM142.617 45.189H147.315C147.518 45.189 147.74 45.1793 147.982 45.16C148.224 45.1407 148.446 45.102 148.649 45.044C149.181 44.899 149.591 44.6573 149.881 44.319C150.171 43.971 150.37 43.5892 150.476 43.1735C150.592 42.7482 150.65 42.347 150.65 41.97C150.65 41.593 150.592 41.1967 150.476 40.781C150.37 40.3557 150.171 39.9738 149.881 39.6355C149.591 39.2875 149.181 39.041 148.649 38.896C148.446 38.838 148.224 38.7993 147.982 38.78C147.74 38.7607 147.518 38.751 147.315 38.751H142.617V45.189ZM166.234 55.948V35.068H170.178V52.265H179.168V55.948H166.234ZM188.594 55.948L194.974 35.068H200.861L207.241 55.948H203.181L197.497 37.533H198.251L192.654 55.948H188.594ZM192.422 51.598V47.915H203.442V51.598H192.422ZM218.25 55.948V35.068H222.252L231.329 48.988V35.068H235.331V55.948H231.329L222.252 42.028V55.948H218.25ZM255.675 56.383C254.128 56.383 252.731 56.1123 251.484 55.571C250.247 55.02 249.227 54.237 248.425 53.222C247.632 52.1973 247.129 50.9793 246.917 49.568L251.035 48.959C251.325 50.1577 251.924 51.0808 252.833 51.7285C253.741 52.3762 254.776 52.7 255.936 52.7C256.583 52.7 257.212 52.5985 257.821 52.3955C258.43 52.1925 258.927 51.8928 259.314 51.4965C259.71 51.1002 259.909 50.612 259.909 50.032C259.909 49.8193 259.875 49.6163 259.807 49.423C259.749 49.22 259.648 49.0315 259.503 48.8575C259.358 48.6835 259.15 48.5192 258.879 48.3645C258.618 48.2098 258.285 48.0697 257.879 47.944L252.456 46.349C252.05 46.233 251.576 46.0687 251.035 45.856C250.503 45.6433 249.986 45.3388 249.483 44.9425C248.98 44.5462 248.56 44.0242 248.222 43.3765C247.893 42.7192 247.729 41.8927 247.729 40.897C247.729 39.4953 248.081 38.3305 248.787 37.4025C249.493 36.4745 250.435 35.7833 251.615 35.329C252.794 34.8747 254.099 34.6523 255.53 34.662C256.97 34.6813 258.256 34.9278 259.387 35.4015C260.518 35.8752 261.465 36.5663 262.229 37.475C262.992 38.374 263.543 39.476 263.882 40.781L259.619 41.506C259.464 40.8293 259.179 40.259 258.763 39.795C258.347 39.331 257.85 38.9782 257.27 38.7365C256.699 38.4948 256.1 38.3643 255.472 38.345C254.853 38.3257 254.268 38.4127 253.717 38.606C253.176 38.7897 252.731 39.0603 252.383 39.418C252.045 39.7757 251.876 40.201 251.876 40.694C251.876 41.1483 252.016 41.5205 252.296 41.8105C252.576 42.0908 252.929 42.318 253.355 42.492C253.78 42.666 254.215 42.811 254.66 42.927L258.285 43.913C258.826 44.058 259.425 44.2513 260.083 44.493C260.74 44.725 261.368 45.0537 261.968 45.479C262.577 45.8947 263.074 46.4457 263.461 47.132C263.857 47.8183 264.056 48.6883 264.056 49.742C264.056 50.8633 263.819 51.8445 263.345 52.6855C262.881 53.5168 262.253 54.208 261.46 54.759C260.667 55.3003 259.768 55.7063 258.763 55.977C257.767 56.2477 256.738 56.383 255.675 56.383Z"
+            fill="black" />
+        </svg>
+      </div>
+    </div>
+    <nav class="nav-desktop">
+      <div class="currency-selector" (click)="openSettingsModal()">
+        <span class="currency-text">{{ currency }}</span>
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath fill='%230055A4' d='M0 0h6.667v14H0z'/%3E%3Cpath fill='%23FFF' d='M6.667 0h6.666v14H6.667z'/%3E%3Cpath fill='%23EF4135' d='M13.333 0H20v14h-6.667z'/%3E%3C/g%3E%3C/svg%3E"
+          alt="France" class="flag-icon">
+      </div>
+      <a href="#" class="nav-link">Assistance</a>
+      <button class="nav-search" (click)="toggleSearch()">
+        <span>Rechercher des voyages</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </nav>
+    <div class="header-right">
+      <button class="btn-connect">
+        <span>Se connecter</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3L14 8L9 13M14 8H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-dropdown" [class.active]="isSearchOpen">
+    <div class="search-content">
+      <input type="text" placeholder="Rechercher une destination..." class="search-input">
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" [class.active]="isMobileMenuOpen">
+  <div class="mobile-menu-content">
+    <div class="mobile-menu-header">
+      <span class="mobile-menu-title">Menu</span>
+      <button class="mobile-menu-close" (click)="toggleMobileMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav">
+      <div class="mobile-nav-item">
+        <span class="currency-text">{{ currency }}</span>
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath fill='%230055A4' d='M0 0h6.667v14H0z'/%3E%3Cpath fill='%23FFF' d='M6.667 0h6.666v14H6.667z'/%3E%3Cpath fill='%23EF4135' d='M13.333 0H20v14h-6.667z'/%3E%3C/g%3E%3C/svg%3E"
+          alt="France" class="flag-icon">
+      </div>
+      <a href="#" class="mobile-nav-link">Assistance</a>
+      <button class="mobile-nav-search" (click)="toggleSearch(); toggleMobileMenu()">
+        Rechercher des voyages
+      </button>
+    </nav>
+  </div>
+</div>
+
+<div class="mobile-overlay" [class.active]="isMobileMenuOpen" (click)="toggleMobileMenu()"></div>
+
+
+
+
+<!--Modale-->
+<div class="modal-overlay" [class.active]="isSettingsModalOpen" (click)="closeSettingsModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 class="modal-title">Paramètres d'affichage</h2>
+      <button class="modal-close" (click)="closeSettingsModal()">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M5 3.88906L8.88906 0L10 1.11094L6.11094 5L10 8.88906L8.88906 10L5 6.11094L1.11094 10L0 8.88906L3.88906 5L0 1.11094L1.11094 0L5 3.88906Z"
+            fill="#EB662B" />
+        </svg>
+
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="alert-info">
+        <svg width="25" height="26" viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M11.7187 8.3125V13.7812C11.7187 14.2127 12.0685 14.5625 12.5 14.5625C12.9315 14.5625 13.2812 14.2127 13.2812 13.7812V8.3125C13.2812 7.88103 12.9315 7.53125 12.5 7.53125C12.0685 7.53125 11.7187 7.88103 11.7187 8.3125Z"
+            fill="#EB662B" />
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M16.6571 2.96017C16.3723 2.84319 16.0645 2.84375 16.0645 2.84375L16.0633 2.84375L8.93829 2.84376C8.62902 2.84267 8.34293 2.96017 8.34293 2.96017C8.05685 3.07767 7.83625 3.29718 7.83625 3.29718L2.79582 8.33762C2.57767 8.55685 2.46017 8.84293 2.46017 8.84293C2.34267 9.12902 2.34375 9.43555 2.34375 9.43555L2.34376 16.5617C2.34267 16.871 2.46017 17.1571 2.46017 17.1571C2.57767 17.4432 2.79718 17.6638 2.79718 17.6638L7.83762 22.7042C8.05685 22.9223 8.34293 23.0398 8.34293 23.0398C8.62902 23.1573 8.93555 23.1563 8.93555 23.1563L16.0617 23.1562C16.371 23.1573 16.6571 23.0398 16.6571 23.0398C16.9432 22.9223 17.1638 22.7028 17.1638 22.7028L22.2042 17.6624C22.4223 17.4432 22.5398 17.1571 22.5398 17.1571C22.6573 16.871 22.6563 16.5645 22.6563 16.5645L22.6562 9.43829C22.6573 9.12902 22.5398 8.84293 22.5398 8.84293C22.4223 8.55685 22.2028 8.33625 22.2028 8.33625L17.1624 3.29582C16.9432 3.07767 16.6571 2.96017 16.6571 2.96017ZM16.0645 3.625V4.40587L16.0661 4.40618L16.0672 4.40625L16.0645 3.625ZM8.93689 4.40625L16.0631 4.40625L21.0938 9.43689L21.0938 16.5631L16.0631 21.5938L8.93688 21.5938L3.90625 16.5631L3.90625 9.43689L8.93689 4.40625Z"
+            fill="#EB662B" />
+          <path
+            d="M13.6719 17.2969C13.6719 17.9441 13.1472 18.4687 12.5 18.4687C11.8528 18.4687 11.3281 17.9441 11.3281 17.2969C11.3281 16.6497 11.8528 16.125 12.5 16.125C13.1472 16.125 13.6719 16.6497 13.6719 17.2969Z"
+            fill="#EB662B" />
+        </svg>
+
+        <p>Si vous choisissez une autre région ou un autre pays, il se peut que votre programme de fidélité change.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          Région/Pays <span class="required">*</span>
+        </label>
+        <div class="select-wrapper">
+          <select class="form-select" [(ngModel)]="selectedRegion">
+            <option *ngFor="let region of regions" [value]="region.name">
+              {{ region.name }}
+            </option>
+          </select>
+          <svg class="select-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          Langue <span class="required">*</span>
+        </label>
+        <div class="select-wrapper">
+          <select class="form-select" [(ngModel)]="selectedLanguage">
+            <option *ngFor="let language of languages" [value]="language.name">
+              {{ language.name }}
+            </option>
+          </select>
+          <svg class="select-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          Devise <span class="required">*</span>
+        </label>
+        <div class="select-wrapper">
+          <select class="form-select" [(ngModel)]="selectedCurrency">
+            <option *ngFor="let currency of currencies" [value]="currency.code + ' ' + currency.symbol">
+              {{ currency.code }} {{ currency.symbol }}
+            </option>
+          </select>
+          <svg class="select-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <button class="btn-save" (click)="saveSettings()">
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</div>

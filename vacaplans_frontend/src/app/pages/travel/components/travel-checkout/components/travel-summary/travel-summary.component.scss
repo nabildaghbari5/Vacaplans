@@ -1,0 +1,529 @@
+// Variables
+$primary-color: #E8663A;
+$primary-hover: #d55a31;
+$text-dark: #2d3436;
+$text-medium: #636e72;
+$text-light: #a0a0a0;
+$border-light: #e9ecef;
+$background-light: #f8f9fa;
+$white: #ffffff;
+$shadow-light: 0 2px 8px rgba(0, 0, 0, 0.08);
+$shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
+$border-radius: 12px;
+$border-radius-small: 8px;
+$transition: all 0.3s ease;
+
+// Main Container
+.booking-container {
+  margin-top: 110px;
+
+  @media (max-width: 768px) {
+    padding: 0;
+    align-items: flex-start;
+  }
+}
+
+// Booking Card
+.booking-card {
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: $shadow-light;
+  overflow: hidden;
+  width: 100%;
+ 
+  border: 1px solid #f0f0f0;
+
+  @media (max-width: 768px) {
+    border-radius: 0;
+    max-width: none;
+    min-height: 100vh;
+    border: none;
+  }
+}
+
+// Header Section
+.card-header {
+  padding: 20px 20px 16px 20px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.destination-info {
+  flex: 1;
+}
+
+.destination-title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $text-medium;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.location-icon {
+  width: 16px;
+  height: 16px;
+  color: $primary-color;
+  flex-shrink: 0;
+}
+
+.price-info {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: $text-light;
+  margin-bottom: 2px;
+  display: block;
+  font-weight: 400;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $primary-color;
+  line-height: 1.2;
+
+  .price-unit {
+    font-size: 0.875rem;
+    color: $text-medium;
+    font-weight: 400;
+  }
+}
+
+// Image Gallery
+.image-gallery {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  margin: 0 20px 20px 20px;
+  border-radius: $border-radius;
+
+  @media (max-width: 768px) {
+    margin: 0 16px 16px 16px;
+    height: 220px;
+  }
+}
+
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 51px;
+  height: 39.23096466064453px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: $transition;
+  cursor: pointer;
+  z-index: 2;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    color: $text-medium;
+  }
+
+  &:hover {
+    background: $white;
+    transform: translateY(-50%) scale(1.05);
+
+    svg {
+      color: $primary-color;
+    }
+  }
+
+  &.nav-prev {
+    left: 12px;
+  }
+
+  &.nav-next {
+    right: 12px;
+  }
+}
+
+.image-indicators {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: $transition;
+
+  &.active {
+    background: $white;
+    transform: scale(1.3);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// Package Section
+.package-section {
+  padding: 0 20px 20px 20px;
+
+  @media (max-width: 768px) {
+    padding: 0 16px 16px 16px;
+  }
+}
+ 
+.package-detail{
+ border: 1px solid #E5E7EB;
+ border-radius: 25px;
+margin-bottom: 20px;
+}
+
+.detail-row {
+  padding: 16px;
+
+  
+  
+  &:last-of-type {
+    margin-bottom: 20px;
+  }
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  
+}
+
+.detail-icon {
+  width: 18px;
+  height: 18px;
+  color: $primary-color;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detail-content {
+  flex: 1;
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin-bottom: 4px;
+}
+
+.detail-value {
+  font-size: 0.8125rem;
+  color: $text-medium;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.change-section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%; // ligne au milieu verticalement
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #E7E6E6; // ou $primary-color
+    z-index: 0; // derrière le bouton
+  }
+}
+
+.btn-change {
+  position: relative;
+  background: $primary-color;
+  border: none;
+  color: $white;
+  border-radius: 15px;
+  font-weight: 500;
+  padding: 15px 80px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: $transition;
+  min-width: 120px;
+  z-index: 1; // bouton au-dessus de la ligne
+
+  &:hover {
+    background: $primary-hover;
+    transform: translateY(-1px);
+  }
+}
+
+
+// Room Section
+.room-section {
+  padding: 0 20px 20px 20px;
+
+  @media (max-width: 768px) {
+    padding: 0 16px 16px 16px;
+  }
+}
+
+.room-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 20px 0;
+  
+}
+
+.persons-list {
+  border-top: 1px solid $border-light;
+  padding-top: 20px;
+  margin-bottom: 20px;
+  
+}
+
+.person-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+.person-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.person-icon {
+  width: 16px;
+  height: 16px;
+  color: $text-medium;
+  flex-shrink: 0;
+}
+
+.person-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.person-label {
+  font-weight: 500;
+  color: $text-dark;
+  font-size: 0.875rem;
+}
+
+.nights {
+  font-size: 0.75rem;
+  color: $text-light;
+  font-weight: 400;
+}
+
+.person-price {
+  font-weight: 600;
+  color: $text-dark;
+  font-size: 0.875rem;
+}
+
+// Cost Breakdown
+.cost-breakdown {
+  padding-top: 16px;
+  margin-bottom: 16px;
+}
+
+.cost-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cost-label {
+  font-size: 0.8125rem;
+  color: $text-medium;
+  font-weight: 400;
+}
+
+.cost-value {
+  font-weight: 500;
+  color: $text-dark;
+  font-size: 0.8125rem;
+}
+
+// Total Section
+.total-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid $border-light;
+  margin-bottom: 20px;
+}
+
+.total-label {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $text-dark;
+}
+
+.total-amount {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: $text-dark;
+}
+
+// Action Section
+.action-section {
+  padding: 0 20px 20px;
+
+  @media (max-width: 768px) {
+    padding: 0 16px 20px;
+  }
+}
+
+.btn-primary {
+  width: 100%;
+  background: $primary-color;
+  border: none;
+  color: $white;
+  border-radius: 15px;
+  font-weight: 600;
+  padding: 16px 24px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: $transition;
+  text-transform: none;
+  letter-spacing: 0.025em;
+
+  &:hover {
+    background: $primary-hover;
+    transform: translateY(-1px);
+    box-shadow: $shadow-light;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.booking-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Focus states
+.nav-button:focus,
+.btn-change:focus,
+.btn-primary:focus {
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+  .booking-card {
+    border: 2px solid $text-dark;
+  }
+  
+  .detail-icon,
+  .person-icon,
+  .location-icon {
+    color: $text-dark;
+  }
+}
+
+// Mobile optimizations
+@media (max-width: 576px) {
+  .destination-title {
+    font-size: 1.25rem;
+  }
+  
+  .price {
+    font-size: 1.375rem;
+  }
+  
+  .header-content {
+    gap: 12px;
+  }
+  
+  .detail-row {
+    padding: 14px;
+  }
+  
+  .person-item {
+    padding: 10px 0;
+  }
+}

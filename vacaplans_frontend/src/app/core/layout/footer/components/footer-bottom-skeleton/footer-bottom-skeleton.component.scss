@@ -1,0 +1,215 @@
+// Variables reprises du footer original
+$primary-color: #e86c3a;
+$text-medium: #555555;
+$text-light: #777777;
+$bg-light: #faf7f5;
+
+.footer-bottom {
+  border-top-left-radius: 60px;
+  border-top-right-radius: 60px;
+  background-color: $bg-light;
+  padding: 30px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  animation: slideUp 0.3s ease-out;
+
+  .section {
+    width: 100%;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    margin: 0 -15px;
+  }
+
+  .col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: 0 15px;
+
+    &.text-md-end {
+      text-align: right;
+    }
+  }
+}
+
+/* Styles pour le squelette de chargement */
+.skeleton-acknowledgement-container {
+  margin-bottom: 20px;
+}
+
+.skeleton-acknowledgement {
+  height: 20px;
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+}
+
+.skeleton-acknowledgement.short {
+  width: 75%;
+}
+
+.skeleton-acknowledgement:last-child {
+  margin-bottom: 0;
+}
+
+/* Squelette du conteneur logo et copyright */
+.logo-copyright-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Squelette du logo */
+.skeleton-logo {
+  height: 120px;
+  width: 120px;
+  margin: 30px;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+}
+
+/* Squelette des informations de copyright */
+.copyright-legal {
+  width: 100%;
+  max-width: 300px;
+}
+
+.skeleton-copyright {
+  height: 20px;
+  width: 85%;
+  margin-bottom: 16px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  margin-left: auto;
+}
+
+/* Squelette des liens légaux */
+.legal-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.skeleton-legal-link {
+  height: 18px;
+  width: 80px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+}
+
+.skeleton-legal-link.short {
+  width: 60px;
+}
+
+.skeleton-separator {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+}
+
+/* Animation shimmer pour l'effet de chargement */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, 
+    #f0f0f0 25%, 
+    #e0e0e0 50%, 
+    #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-bottom {
+    padding: 24px 16px;
+
+    .col-md-6 {
+      flex: 0 0 100%;
+      max-width: 100%;
+      margin-bottom: 20px;
+
+      &.text-md-end {
+        text-align: left !important;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .logo-copyright-container {
+      align-items: flex-start;
+    }
+
+    .skeleton-copyright {
+      margin-left: 0;
+    }
+
+    .legal-links {
+      justify-content: flex-start;
+    }
+  }
+
+  .skeleton-logo {
+    width: 100px;
+    height: 100px;
+    margin: 20px 0;
+  }
+
+  .skeleton-acknowledgement {
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-bottom {
+    padding: 20px 12px;
+  }
+
+  .skeleton-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .skeleton-acknowledgement {
+    height: 16px;
+  }
+
+  .skeleton-copyright {
+    height: 16px;
+  }
+
+  .skeleton-legal-link {
+    height: 16px;
+    width: 60px;
+  }
+
+  .skeleton-legal-link.short {
+    width: 45px;
+  }
+}

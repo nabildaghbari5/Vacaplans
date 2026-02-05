@@ -1,0 +1,33 @@
+<div *ngIf="!medias; else mediaContent">
+  <app-travel-gallery-skeleton></app-travel-gallery-skeleton>
+</div>
+<ng-template #mediaContent>
+  <div class="gallery-grid" >
+    <div class="main-image">
+      <div class="image-card">
+        <img [src]="medias[0]" alt="Main view">
+        <button class="video-badge">
+          <i class="bi bi-play-circle"></i>
+          Vidéo
+        </button>
+      </div>
+    </div>
+    <div class="secondary-images">
+      <div class="image-card">
+        <img [src]="medias[1]" alt="Secondary view">
+      </div>
+      <div class="row-images">
+        <div class="image-card">
+          <img [src]="medias[2]" alt="Third view">
+        </div>
+        <div class="image-card">
+          <img [src]="medias[3]" alt="Fourth view">
+          <div class="more-photos">
+            <i class="bi bi-images"></i>
+            <span>+{{medias.length -4}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

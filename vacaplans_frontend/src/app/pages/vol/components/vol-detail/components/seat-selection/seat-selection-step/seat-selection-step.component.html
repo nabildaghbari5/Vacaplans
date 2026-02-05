@@ -1,0 +1,165 @@
+<div class="main-content">
+
+    <div class="section-title">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M29.3624 16.8406H29.0599C28.9183 14.6312 27.7388 12.6997 26.0045 11.5303C26.0337 11.4572 26.0502 11.3776 26.0502 11.294V3.22966C26.0502 2.31415 25.3054 1.56934 24.3899 1.56934H1.66032C0.744816 1.56934 0 2.31415 0 3.22966V17.4452C0 18.3607 0.744816 19.1055 1.66032 19.1055H14.2678V27.0409C14.2678 27.8076 14.8916 28.4314 15.6584 28.4314H28.6094C29.3761 28.4314 29.9999 27.8076 29.9999 27.0409V17.4782C30 17.1261 29.7145 16.8406 29.3624 16.8406ZM27.7819 16.8406H26.894C26.6671 14.4135 24.6193 12.5073 22.1339 12.5073C19.6485 12.5073 17.6007 14.4136 17.3738 16.8406H16.4859C16.7152 13.9254 19.1608 11.6234 22.1339 11.6234C25.107 11.6234 27.5525 13.9253 27.7819 16.8406ZM25.6108 16.8406H18.657C18.878 15.1182 20.3524 13.7825 22.1339 13.7825C23.9154 13.7825 25.3899 15.1182 25.6108 16.8406ZM1.27516 5.8421H24.7751V8.18919H1.27516V5.8421ZM1.66032 2.8445H24.3898C24.6022 2.8445 24.775 3.01725 24.775 3.22966V4.56694H1.27516V3.22966C1.27516 3.01725 1.44798 2.8445 1.66032 2.8445ZM1.66032 17.8304C1.44792 17.8304 1.27516 17.6576 1.27516 17.4452V9.46435H24.7751V10.8708C23.9605 10.5344 23.0686 10.3482 22.1339 10.3482C18.4574 10.3482 15.4399 13.2216 15.2079 16.8406H14.9054C14.5532 16.8406 14.2678 17.1261 14.2678 17.4782V17.8304H1.66032ZM28.7248 27.0409C28.7248 27.1045 28.673 27.1562 28.6095 27.1562H15.6584C15.5947 27.1562 15.543 27.1044 15.543 27.0409V18.1158H28.7248V27.0409Z"
+                fill="#05073C" />
+            <path
+                d="M20.621 23.7458V25.0491C20.621 25.8833 21.2997 26.5619 22.1339 26.5619C22.9681 26.5619 23.6467 25.8833 23.6467 25.0491V23.7458C24.4067 23.2426 24.8792 22.3831 24.8792 21.4553C24.8792 19.9415 23.6477 18.71 22.1339 18.71C20.6201 18.71 19.3885 19.9415 19.3885 21.4553C19.3885 22.3831 19.861 23.2426 20.621 23.7458ZM22.1339 19.9852C22.9446 19.9852 23.6041 20.6447 23.6041 21.4554C23.6041 22.029 23.2664 22.554 22.744 22.7929C22.5171 22.8966 22.3716 23.1232 22.3716 23.3727V25.0491C22.3716 25.1801 22.265 25.2868 22.1339 25.2868C22.0028 25.2868 21.8962 25.1801 21.8962 25.0491V23.3727C21.8962 23.1232 21.7506 22.8966 21.5237 22.7928C21.0013 22.554 20.6637 22.029 20.6637 21.4554C20.6637 20.6447 21.3232 19.9852 22.1339 19.9852Z"
+                fill="#05073C" />
+        </svg>
+
+        <h2>Sélection des sièges (Optionnel)</h2>
+        <button class="skip-button">Passer cette étape</button>
+    </div>
+
+    <div class="flight-tabs">
+        <div class="tab active">
+            <div class="tab-content">
+                <span class="city">Tunis - Paris</span>
+                <span class="code">TUN → ORY</span>
+            </div>
+            <div class="indicator"></div>
+        </div>
+        <div class="tab">
+            <div class="tab-content">
+                <span class="city">Paris - Tunis</span>
+                <span class="code">ORY → TUN</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="seat-selection-grid">
+        <div class="seat-map-section">
+            <h3>AVANT DE L'AVION</h3>
+            <div class="seat-map">
+                <div class="seats-grid">
+                    <div class="row-labels">
+                        <span>A</span>
+                        <span>B</span>
+                        <span>C</span>
+                        <span></span>
+                        <span>D</span>
+                        <span>E</span>
+                        <span>F</span>
+                    </div>
+
+                    <div class="seat-rows">
+                        <div class="seat-row" *ngFor="let row of seatRows">
+                            <div class="row-number">{{row.number}}</div>
+                            <div class="seats">
+                                <button class="seat" *ngFor="let seat of row.seats"
+                                    [class.unavailable]="seat.status === 'unavailable'"
+                                    [class.selected]="seat.status === 'selected'"
+                                    [class.standard]="seat.status === 'standard'"
+                                    [disabled]="seat.status === 'unavailable'" (click)="selectSeat(row.number, seat)">
+                                    {{row.number}}{{seat.letter}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend-section">
+            <h3>Légende</h3>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="seat-icon available"></div>
+                    <span>Place libre</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-icon unavailable"></div>
+                    <span>Non disponible</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-icon standard"></div>
+                    <span>Siège standard</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat-icon selected"></div>
+                    <span>Siège sélectionné</span>
+                </div>
+            </div>
+
+            <div class="selected-seats-section">
+                <h3 class="seats-title">Vos sièges</h3>
+
+                <div class="flight-route">
+                    <span class="route-text">TUN → ORY</span>
+                </div>
+
+                <div class="selected-seats">
+                    <div class="passenger-seat" *ngFor="let selection of selectedSeats; let i = index">
+                        <div class="passenger-header" (click)="openVerificationSiegeModal(sieges, selection)">
+                            <div class="passenger-badge">
+                                <span class="passenger-number">{{i + 1}}</span>
+                            </div>
+                            <span class="passenger-label">{{i + 1}}° passager</span>
+                            <button class="remove-button" (click)="removeSeat(i); $event.stopPropagation()">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        </div>
+                        <div class="passenger-details">
+                            <div class="seat-info">
+                                <div class="passenger-name">{{selection.passenger}}</div>
+                                <span class="seat-number">{{selection.seat}}</span>
+                                <span class="price">{{selection.price | number:'1.2-2'}} €</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>  
+
+
+<ng-template #sieges let-modal>
+    <div class="seat-modal">
+        <div class="modal-header">
+            <h2 class="modal-title">Siège {{selectedSeatInfo?.seat}}</h2>
+            <button type="button" class="close-button" (click)="closeModal()">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+
+        <div class="modal-body" *ngIf="selectedSeatInfo">
+            <div class="seat-type">
+                <span class="seat-category">Siège standard</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="characteristics-section">
+                <h3 class="section-title">Caractéristiques:</h3>
+                <ul class="characteristics-list">
+                    <li>Seat with bassinet facility</li>
+                    <li>Window and aisle together</li>
+                </ul>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="passenger-assignment">
+                <h3 class="section-title">Qui s'assiéra ici ?</h3>
+                <div class="passenger-input">
+                    <input type="text" [(ngModel)]="selectedSeatInfo.passenger" placeholder="Nom du passager"
+                        class="passenger-name-input">
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="change-seat-btn" (click)="changeSeat()">
+                    Changez de siège
+                </button>
+                <button class="confirm-btn" (click)="confirmSeat()">
+                    Confirmez
+                </button>
+            </div>
+        </div>
+    </div>
+</ng-template>

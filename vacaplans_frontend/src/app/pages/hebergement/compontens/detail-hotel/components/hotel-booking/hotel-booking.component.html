@@ -1,0 +1,167 @@
+<!--   code dynamique 
+   <div class="booking-widget">
+  <div class="widget-header">
+    <h3>Dates & Tarifs</h3>
+  </div>
+  
+  <div class="widget-content">
+    <div class="date-section">
+      <div class="date-item">
+        <i class="bi bi-clock"></i>
+        <div class="date-info">
+          <span class="label">Depuis</span>
+          <span class="value">{{ booking?.startDate }} - {{ booking?.endDate }}</span>
+        </div>
+      </div>
+      <div class="date-item">
+        <i class="bi bi-clock"></i>
+        <div class="date-info">
+          <span class="label">L'heure</span>
+          <span class="value text-muted">Choisissez l'heure</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-section">
+      <h4>Chambres : {{ booking?.rooms }}</h4>
+      
+      <div class="guest-type" *ngFor="let type of booking?.guestTypes">
+        <div class="guest-info">
+          <span>{{ type.name }}</span>
+          <span class="price">{{ type.price }} €</span>
+        </div>
+        <div class="quantity-control">
+          <button class="quantity-btn">-</button>
+          <span>{{ type.count }}</span>
+          <button class="quantity-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="extra-section">
+      <h4>Extra</h4>
+      <div class="extra-option" *ngFor="let extra of booking?.extras">
+        <label class="checkbox-container">
+          <input type="checkbox" [checked]="extra.selected">
+          <span class="checkmark"></span>
+          <span>{{ extra.name }}</span>
+        </label>
+        <span class="price">{{ extra.price }} €</span>
+        <div class="price-details" *ngIf="extra.details">
+          <span>{{ extra.details }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="total">
+      <span>Total:</span>
+      <span class="total-amount">{{ booking?.total }} €</span>
+    </div>
+
+    <button class="reserve-button">Réserver maintenant</button>
+  </div>
+</div>
+-->
+
+
+<div class="booking-widget">
+  <div class="widget-header">
+    <h3>Dates & Tarifs</h3>  
+  </div>
+
+  <div class="widget-content">
+    <div class="date-section">
+      <div class="date-item">
+        <i class="bi bi-clock"></i>
+        <div class="date-info">
+          <span class="label">Depuis</span>
+          <span class="value">5 Mai - 14 juin</span>
+        </div>
+      </div>
+      <div class="date-item">
+        <i class="bi bi-clock"></i>
+        <div class="date-info">
+          <span class="label">L'heure</span>
+          <span class="value text-muted">Choisissez l'heure</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-section">
+      <h4>Chambres : 2 chambres doubles</h4>
+
+      <div class="guest-type">
+        <div class="guest-info">
+          <span>Adulte (18+ ans)</span>
+          <span class="price">282.00 €</span>
+        </div>
+        <div class="quantity-control">
+          <button class="quantity-btn">-</button>
+          <span>2</span>
+          <button class="quantity-btn">+</button>
+        </div>
+      </div>
+
+      <div class="guest-type">
+        <div class="guest-info">
+          <span>Jeune (13-17 ans)</span>
+          <span class="price">168.00 €</span>
+        </div>
+        <div class="quantity-control">
+          <button class="quantity-btn">-</button>
+          <span>1</span>
+          <button class="quantity-btn">+</button>
+        </div>
+      </div>
+
+      <div class="guest-type">
+        <div class="guest-info">
+          <span>Enfants (0-12 ans)</span>
+          <span class="price">80.00 €</span>
+        </div>
+        <div class="quantity-control">
+          <button class="quantity-btn">-</button>
+          <span>0</span>
+          <button class="quantity-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="extra-section">
+      <h4>Extra</h4>
+
+      <div class="extra-option">
+        <div class="option-row">
+          <label class="checkbox-container">
+            <input type="checkbox">
+            <span class="checkmark"></span>
+            <span>Demi-pension</span>
+          </label>
+          <span class="price">0 €</span>
+        </div>
+      </div>
+
+      <div class="extra-option">
+        <div class="option-row">
+          <label class="checkbox-container">
+            <input type="checkbox">
+            <span class="checkmark"></span>
+            <span>Pension complète</span>
+          </label>
+          <span class="price">40 €</span>
+        </div>
+        <div class="price-details">
+          <span>Adulte: 17.00 € - Jeune: 14.00 €</span>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="total">
+      <span>Total:</span>
+      <span class="total-amount">3130.00 €</span>
+    </div>
+
+    <button class="reserve-button" (click)="checkout()">Réserver maintenant</button>
+  </div>
+</div>

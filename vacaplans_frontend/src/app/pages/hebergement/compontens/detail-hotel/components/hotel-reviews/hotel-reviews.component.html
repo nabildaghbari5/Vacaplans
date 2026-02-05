@@ -1,0 +1,101 @@
+<div class="reviews-container">
+  <h1 class="reviews-title">Avis client</h1>
+  
+  <div class="reviews-header">
+    <!-- Overall Rating Section -->
+    <div class="rating-overview">
+      <div class="rating-score">
+        <h2>4.5 / 5</h2>
+        <div class="rating-text">Très bien</div>
+        <div class="reviews-count">614 avis vérifiés</div>
+      </div>
+    </div>
+
+    <!-- Reviews List -->
+    <div class="reviews-list">
+      <div class="reviews-grid">
+        <div class="review-card" *ngFor="let review of reviews">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <img src="/assets/images/avatar-8.jpg" alt="Avatar" class="avatar">
+              <div class="reviewer-details">
+                <span class="reviewer-name">{{ review.author }}</span>
+                <span class="review-date">{{ review.date }}</span>
+              </div>
+            </div>
+            <div class="review-rating">
+              <div class="stars">
+                <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"></i>
+              </div>
+              <span class="rating-value">{{ review.rating }}</span>
+            </div>
+          </div>
+          <p class="review-content">{{ review.content }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Review Form -->
+  <div class="add-review-section">
+    <h3>Ajouter un avis</h3>
+    
+    <div class="rating-grid">
+      <div class="rating-row">
+        <div class="rating-item">
+          <span>Propreté</span>
+          <div class="stars">
+            <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"></i>
+          </div>
+        </div>
+        <div class="rating-item">
+          <span>Hébergement</span>
+          <div class="stars">
+            <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"></i>
+          </div>
+        </div>
+        <div class="rating-item">
+          <span>Services et équipements</span>
+          <div class="stars">
+            <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"></i>
+          </div>
+        </div>
+      </div>
+      <div class="rating-row">
+        <div class="rating-item">
+          <span>Personnel et service</span>
+          <div class="stars">
+            <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"></i>
+          </div>
+        </div>
+        <div class="rating-item">
+          <span>Écoresponsabilité</span>
+          <div class="stars">
+            <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"></i>
+          </div>
+        </div>
+        <div class="rating-item">
+          <span>Emplacement</span>
+          <div class="stars">
+            <i class="bi bi-star-fill" *ngFor="let star of [1,2,3,4,5]"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="review-form" (ngSubmit)="onSubmitReview($event)">
+      <div class="form-row">
+        <input type="text" placeholder="Nom" class="form-input">
+        <input type="email" placeholder="Email" class="form-input">
+      </div>
+       <div class="form-checkbox">
+        <input type="checkbox" id="save-info">
+        <label for="save-info">
+          Enregistrer mon nom, mon e-mail et mon site web dans le navigateur pour mon prochain commentaire.
+        </label>
+      </div>
+      <textarea placeholder="Message" class="form-textarea"></textarea>
+      <button type="submit" class="submit-button">Envoyer</button>
+    </form>
+  </div>
+</div>

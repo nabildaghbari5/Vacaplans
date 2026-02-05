@@ -1,0 +1,34 @@
+<div>
+  <div>
+    <app-barre-recherche></app-barre-recherche>
+  </div>
+  <div class="section">
+    <div class="travel-header">
+      <h6 class="travel-title"><span>{{travelNumber}}</span> Voyages Organisés </h6> 
+      <div class="view-toggle">
+        <button class="view-button" [ngClass]="{'active': viewMode === 'list'}">
+          <i class="bi bi-list-ul"></i>
+        </button>
+        <button class="view-button" [ngClass]="{'active': viewMode === 'grid'}">
+          <i class="bi bi-grid"></i>
+        </button>
+      </div>
+    </div>
+
+    <app-travel-card 
+     [travels]="travelList" 
+     (reserveClick)="onReserve($event)"
+     (travelId)="onFavoriteClick($event)"
+     ></app-travel-card>
+  </div>
+
+  <app-pagination *ngIf="travelList.length !=0" 
+   [pageNumber]="pageNumber" 
+   [pageSize]="pageSize"
+   [page]="travelPage"
+  (onPageNumberChange)="onPageNumberChange($event)" 
+  (onPageSizeChange)="onPageSizeChange($event)">
+  </app-pagination>
+
+
+</div>

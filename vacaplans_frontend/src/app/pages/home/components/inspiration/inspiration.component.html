@@ -1,0 +1,29 @@
+<div class="section">
+  <div class="inspiration-container">
+    <div class="inspiration-header">
+      <h1>Laissez-vous inspirer</h1>
+      <p>Nos destinations préférées selon vos avis</p>
+    </div>
+
+    <div class="category-tabs-container">
+      <ul ngbNav #nav="ngbNav" [(activeId)]="activeTabId" class="category-tabs">
+        <li *ngFor="let category of categories" [ngbNavItem]="category.name">
+          <button ngbNavLink class="tab-link">{{ category.name }}</button>
+          <ng-template ngbNavContent>
+            <div class="tab-content-wrapper">
+              <ng-container [ngSwitch]="category.component">
+                <app-travel-card [travels]="favoritesTravel" *ngSwitchCase="'voyage'"></app-travel-card>
+                <app-tours-grid *ngSwitchCase="'aventure'"></app-tours-grid>
+                <div *ngSwitchDefault class="placeholder-content">
+                  <p>Contenu pour {{ category.name }}</p>
+                </div>
+              </ng-container>
+            </div>
+          </ng-template>
+        </li>
+      </ul>
+
+      <div [ngbNavOutlet]="nav" class="tab-content"></div>
+    </div>
+  </div>
+</div>

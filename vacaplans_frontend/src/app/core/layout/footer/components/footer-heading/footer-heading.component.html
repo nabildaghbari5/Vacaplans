@@ -1,0 +1,56 @@
+<div class="section">
+  <ng-container *ngIf="columns && columns.length; else loading">
+    <div class="row">
+      <div *ngFor="let column of columns" class="col-md-3 col-sm-12 mb-4">
+        <h3 class="footer-heading">{{ column.title }}</h3>
+
+        <!-- Section Newsletter -->
+        <ng-container *ngIf="column.newsletter">
+          <p class="footer-text">{{ column.description }}</p>
+
+          <div class="newsletter-form">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <input type="email" class="form-control" placeholder="Inscrivez-vous à notre newsletter"
+                [(ngModel)]="email">
+              <button class="btn btn-subscribe" type="button" (click)="onSubmit()">
+                S'inscrire
+              </button>
+            </div>
+          </div>
+
+          <div class="social-media">
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <i class="bi bi-twitter"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+          </div>
+        </ng-container>
+
+        <!-- Section Liens -->
+        <ng-container *ngIf="!column.newsletter">
+          <ul class="footer-links">
+            <li *ngFor="let link of column.links">
+              <a [href]="link.url">{{ link.text }}</a>
+            </li>
+          </ul>
+        </ng-container>
+      </div>
+    </div>
+  </ng-container>
+  <!-- Skeleton Loader -->
+  <ng-template #loading>
+    <app-footer-columns-skeleton></app-footer-columns-skeleton>
+  </ng-template>
+
+</div>

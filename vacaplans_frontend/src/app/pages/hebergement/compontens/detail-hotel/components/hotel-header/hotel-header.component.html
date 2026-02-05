@@ -1,0 +1,26 @@
+<div class="hotel-header">
+  <div class="title-section">
+    <h1>{{ hotel?.name }}</h1>
+    <div class="location-rating">
+      <div class="location">
+        <i class="bi bi-geo-alt"></i>
+        <span>{{ hotel?.address }}</span>
+      </div>
+      <div class="rating">
+        <i class="bi bi-star-fill"></i>
+        <span class="score"> 4.5 {{ hotel?.rating }}</span>
+        <span class="reviews">({{ hotel?.reviews }}  reviews)</span>
+      </div>
+    </div>
+  </div>
+  <div class="action-buttons">
+    <button class="action-btn">
+      <i class="bi bi-share"></i>
+      Partager
+    </button>
+    <button class="action-btn">
+      <i class="bi bi-heart"></i>
+      Sauvegarder
+    </button>
+  </div>
+</div>
